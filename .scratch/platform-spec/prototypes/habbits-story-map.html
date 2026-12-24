@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habbits · Current and proposed story map</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#202c2b;background:#f5f6f2;--ink:#202c2b;--muted:#66736d;--line:#dce2da;--accent:#256b58;--paper:#fff}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #78b49d;outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px max(24px,calc((100vw - 1300px)/2));border-bottom:1px solid var(--line);background:#fafbf8}.brand{display:flex;gap:12px;align-items:center}.logo{width:37px;height:37px;border:1px solid #b2c7ba;border-radius:12px;display:grid;place-items:center;color:var(--accent);font-weight:750}.brand small{display:block;color:var(--muted);font-size:12px}.brand strong{font-size:15px}.top .version{font-size:12px;color:var(--muted);white-space:nowrap}
+main{max-width:1300px;padding:32px 24px 60px;margin:auto}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}h1{font-size:clamp(28px,4vw,47px);line-height:1.04;letter-spacing:-.045em;margin:8px 0 12px}h2,h3,p{margin:0}p{line-height:1.6}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.07em;color:var(--accent);text-transform:uppercase}.intro p{max-width:740px;color:var(--muted)}.chip{font-size:12px;border:1px solid var(--line);border-radius:100px;padding:6px 10px;display:inline-block;white-space:nowrap}.map{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;overflow:auto;padding-bottom:8px}.column{min-width:170px}.activity{padding:14px 12px 10px;border-bottom:2px solid #afc8b7;margin-bottom:9px;font-weight:700;font-size:15px}.activity span{color:var(--muted);font-weight:400;font-size:12px;display:block;margin-top:3px}.story{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);padding:13px;border-radius:9px;margin:8px 0;color:var(--ink);text-decoration:none;min-height:84px;transition:border-color .15s,background .15s}.story:hover{border-color:var(--accent)}.story.active{border:2px solid var(--accent);background:#e8f4ec;padding:12px}.story .sid{font-size:10px;color:var(--muted);font-weight:650;letter-spacing:.04em}.story strong{display:block;font-size:14px;margin:5px 0}.story small{color:var(--muted);font-size:11px;display:block}.story small::after{content:' ↗';color:var(--accent)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);gap:24px;margin-top:26px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.detail{padding:24px}.detail h2{font-size:28px;letter-spacing:-.035em;margin:8px 0 12px}.detail h3{margin:20px 0 8px;font-size:14px}.detail p,.detail li{font-size:14px;line-height:1.58;color:#495650}.detail ul,.detail ol{padding-left:22px;margin-top:8px}.detail li{margin:5px 0}.source{font-size:12px;display:flex;flex-wrap:wrap;gap:8px}.source a{border:1px solid var(--line);border-radius:6px;padding:6px 9px;text-decoration:none}.source a:hover{background:#edf5ee}.prototype{padding:14px}.proto-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 3px 12px}.proto-head strong{font-size:14px}.proto-head button,.secondary{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 10px;color:var(--accent);font-size:12px}.device{height:635px;max-height:80vh;min-height:440px;background:#fafafa;color:#202124;border:1px solid #d5dad5;border-radius:20px;overflow:hidden;position:relative;display:flex;flex-direction:column;--surface:#fafafa;--fg:#202124;--sub:#626965;--colorline:#e4e6e3}.device.dark{background:#181b1a;color:#e5e7e5;--surface:#181b1a;--fg:#e5e7e5;--sub:#b6beba;--colorline:#343c38}.appbar{min-height:62px;background:var(--surface);display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--colorline);flex:none}.appbar h2{margin:0 auto 0 0;font-size:22px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.icon{border:0;background:transparent;color:var(--fg);font-size:20px;padding:8px;border-radius:8px;line-height:1}.icon:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}.appbody{overflow:auto;overscroll-behavior:contain;flex:1;padding:8px 12px 80px;position:relative}.appbody.detailbody,.appbody.settingsbody{padding:16px 16px 24px}.habit{position:relative;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--habit) 7%,var(--surface));margin:6px 0 12px;padding:14px 12px 14px 16px;border-radius:13px;border:1px solid color-mix(in srgb,var(--habit) 12%,var(--surface));cursor:pointer}.dark .habit{background:color-mix(in srgb,var(--habit) 14%,var(--surface))}.habit:focus-visible{outline:2px solid var(--habit)}.habit-main{flex:1;min-width:0}.habit-title{font-size:16px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stats{display:flex;gap:6px;margin:8px 0 12px}.pill{border-radius:99px;background:color-mix(in srgb,var(--fg) 7%,transparent);padding:3px 7px;color:var(--sub);font-size:11px}.strip{display:flex;gap:3px}.cell{display:block;border-radius:3px;width:11px;height:11px;background:color-mix(in srgb,var(--habit) 15%,var(--surface))}.cell.on{background:var(--habit)}.cell.future{background:transparent}.check{flex:none;width:43px;height:43px;display:grid;place-items:center;border:2px solid var(--habit);border-radius:50%;background:transparent;color:var(--habit);font-size:24px}.check.on{background:var(--habit);color:#fff}.move{display:flex;flex-direction:column;gap:3px}.move button{background:transparent;border:0;color:var(--sub);padding:2px 6px;font-size:15px}.fab{position:absolute;bottom:17px;right:17px;border:none;border-radius:16px;background:#cbe9d8;color:#164b38;font-size:28px;height:54px;width:54px;box-shadow:0 3px 10px #0002;z-index:2}.empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:14px}.metric{font-size:17px;font-weight:550;margin-bottom:5px}.row{display:flex;align-items:center;gap:10px;padding:12px 3px;width:100%;background:transparent;border:0;color:var(--fg);text-align:left;border-bottom:1px solid var(--colorline);min-height:48px}.row .label{flex:1}.row strong{display:block;font-size:15px;font-weight:500}.row small{color:var(--sub);display:block;font-size:12px;margin-top:3px}.row input{accent-color:var(--habit,#009688);width:18px;height:18px}.switch{width:44px;height:25px;border:0;background:#b9c1bc;border-radius:20px;padding:3px;flex:none;display:flex;align-items:center}.switch.on{background:#43846d;justify-content:end}.switch span{width:19px;height:19px;background:white;border-radius:50%}.heatmap{display:flex;gap:4px;margin:18px 0 20px;overflow:auto;width:100%;padding:0 0 4px;align-items:end}.week{display:flex;flex-direction:column;gap:3px}.week .cell{width:18px;height:18px}.month{font-size:10px;color:var(--sub);height:15px}.warning{background:#fff2d6;color:#80520d;border-radius:8px;padding:9px 10px;font-size:12px;line-height:1.5;margin:6px 0}.sheet{position:absolute;inset:0;background:#0006;z-index:6;display:grid;place-items:center;padding:20px}.dialog{width:100%;max-width:330px;background:var(--surface);color:var(--fg);border-radius:20px;padding:20px;box-shadow:0 8px 28px #0003}.dialog h3{font-size:20px;font-weight:550;margin:0 0 16px}.dialog p{font-size:14px;line-height:1.55}.dialog label{font-size:13px;color:var(--sub)}.dialog input[type=text],.dialog input[type=time]{width:100%;color:var(--fg);background:var(--surface);border:1px solid var(--colorline);border-radius:6px;margin:6px 0 16px;padding:10px}.palette{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 10px}.swatch{width:29px;height:29px;border:0;border-radius:50%;font-weight:700;color:white}.swatch.chosen{outline:2px solid var(--fg);outline-offset:2px}.actions{display:flex;justify-content:end;gap:8px;margin-top:20px}.actions button,.option{border:0;background:transparent;padding:8px 10px;border-radius:7px;color:var(--fg);font-weight:600}.actions .primary{color:#236e53}.dark .actions .primary{color:#9ed8bb}.option{display:flex;justify-content:space-between;width:100%;font-weight:400;border-bottom:1px solid var(--colorline)}.toast{position:absolute;bottom:10px;left:10px;right:10px;background:#25342d;color:white;padding:11px 12px;border-radius:8px;font-size:12px;z-index:7}.proto-foot{font-size:12px;color:var(--muted);padding:12px 2px 2px;line-height:1.5}.state{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.state summary{cursor:pointer;font-size:14px;color:var(--accent);font-weight:650}.state table{font-size:12px;margin-top:10px;width:100%;border-collapse:collapse}.state th,.state td{text-align:left;padding:7px;border-bottom:1px solid var(--line)}.state th{color:var(--muted);font-weight:500}.state .note{font-size:12px;margin-top:10px}.quick{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.quick button{border:1px solid var(--line);background:#f8faf7;color:var(--accent);border-radius:8px;padding:8px 10px;font-size:12px}.quick button:hover{border-color:var(--accent)}.navlinks{display:flex;justify-content:space-between;margin-top:20px;gap:12px;font-size:13px}.navlinks a{text-decoration:none}.footer{font-size:12px;color:var(--muted);margin:24px 0}.fixture-label{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.prototype{max-width:480px;width:100%;margin:auto}.intro{align-items:start;flex-direction:column}.top{padding:16px}.map{grid-template-columns:repeat(5,180px)}main{padding:22px 15px}.detail{padding:19px}.device{max-height:none;height:620px}.top .version{font-size:10px;white-space:normal;text-align:right}}@media(max-width:380px){.habit{padding:10px 8px;gap:6px}.cell{width:9px;height:9px}.strip{gap:2px}.check{width:36px;height:36px}.prototype{padding:8px}}
+.map-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.map-filter button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 13px;color:var(--ink);font-size:13px;font-weight:600}.map-filter button[aria-pressed=true]{background:#e5f1e8;border-color:#5a9a82;color:#235a49}.map-filter .filter-note{font-size:12px;color:var(--muted);margin-left:auto}.story.proposed{background:#fdf8eb;border-color:#e4d6ad}.story.proposed.active{border-color:#a57a21;background:#fbf0d7}.story.proposed .sid{color:#8e6e25}.hypothesis-chip{background:#fdf4d7;color:#755817;border-color:#ddca8f;margin-bottom:12px}.proposal-variants{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}.proposal-variants a{background:#f8faf7;border:1px solid var(--line);padding:9px 11px;border-radius:8px;text-decoration:none;color:#365748;font-size:13px;font-weight:600}.proposal-variants a.chosen{border-color:#749779;background:#e6f4e8;color:#285d42}.proposal-app-tag{font-size:10px;font-weight:700;color:#705b2b;background:#ffedbe;border-radius:12px;padding:4px 8px;white-space:nowrap}.proposal-app{--accent:#256b58}.proposal-sub{font-size:12px;color:var(--sub);line-height:1.55;margin:5px 0 14px}.proposal-card{border:1px solid var(--colorline);border-radius:12px;margin:10px 0;padding:13px 12px;background:color-mix(in srgb,var(--surface) 96%,var(--fg))}.proposal-card>strong{font-size:14px;display:block;margin-bottom:8px}.proposal-card p{font-size:13px;color:var(--sub);line-height:1.5}.proposal-button{border:0;background:#256b58;color:#fff;min-height:44px;border-radius:10px;padding:10px 15px;font-weight:650;font-size:13px;line-height:1.3;margin:4px 4px 4px 0;cursor:pointer}.proposal-button.secondary{border:1px solid var(--colorline);background:transparent;color:var(--fg);font-weight:550}.proposal-field{display:block;color:var(--sub);font-size:13px;margin:10px 0}.proposal-field input,.proposal-field textarea,.proposal-field select{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--colorline);border-radius:7px;font:inherit;color:var(--fg);background:var(--surface);min-height:42px}.proposal-field textarea{resize:vertical}.proposal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:7px 0}.proposal-day{display:grid;place-items:center;border:1px solid var(--colorline);border-radius:7px;background:var(--surface);color:var(--fg);font-weight:600;font-size:12px;min-height:40px;padding:2px;text-align:center;min-width:0}.proposal-day.picked{background:#dcefe5;color:#16573f;border-color:#77a68e}.proposal-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:15px 0}.proposal-date{text-align:center;font-size:11px;color:var(--sub);display:flex;flex-direction:column;gap:4px;min-width:0}.proposal-date small{font-size:9px;overflow-wrap:anywhere;line-height:1.1}.proposal-day.state-done,.proposal-legend .state-done{background:#cfebd8;border-color:#76a984;color:#214d3d}.proposal-day.state-missed,.proposal-legend .state-missed{background:#f4dfdf;border-color:#bd8f8f;color:#783b3b}.proposal-day.state-rest,.proposal-legend .state-rest{background:#eef1f0;color:#58615b;border-style:dashed}.proposal-day.state-excused,.proposal-legend .state-excused{background:#e6e1f3;border-color:#a198c9;color:#534578}.proposal-day.state-due,.proposal-legend .state-due{background:#fff2cf;border-color:#cea649;color:#795811}.proposal-day.state-future,.proposal-legend .state-future{background:#f4f4f1;color:#777}.proposal-day.state-extra{background:#e6eefb;border-color:#9bb2dd}.proposal-metrics{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:12px 0}.proposal-metric{flex:1;min-width:70px;padding:10px 8px;border:1px solid var(--colorline);border-radius:8px;background:var(--surface);display:flex;flex-direction:column;gap:4px}.proposal-metric span{font-size:11px;color:var(--sub)}.proposal-metric strong{font-size:17px;color:var(--fg);font-weight:700}.proposal-rule{font-size:12px;overflow-wrap:anywhere;white-space:normal;display:block;padding:9px;background:#edf2ed;color:#23523a;border-radius:7px;line-height:1.5}.proposal-list{padding-left:17px;margin:5px 0;font-size:13px;line-height:1.8}.proposal-check-in,.layout-habit{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--colorline);border-radius:12px;padding:13px;margin:10px 0;background:#eaf4ed}.proposal-check-in strong,.layout-habit strong{font-size:16px;display:block}.proposal-check-in small,.layout-habit small{display:block;font-size:12px;color:var(--sub);margin:4px 0}.proposal-check{border:2px solid #498166;border-radius:50%;background:#fff;color:#256b58;font-weight:700;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:23px}.proposal-check.done{background:#256b58;color:white}.proposal-feedback{padding:16px 13px;margin:12px 0;border-radius:12px;border:1px solid #b8d7bf;background:#e6f3e7;color:#274f3b;display:flex;flex-direction:column;gap:5px}.proposal-feedback strong{font-size:17px}.proposal-feedback small{font-size:12px}.proposal-feedback.quiet{padding:8px 12px;border:0;background:#edf3ee}.proposal-feedback.quiet strong{font-size:14px}.celebration{background:#fff1d2;border-color:#e0c782;color:#76551e}.celebration-motion{font-size:32px;transform-origin:center;animation:celebrate .55s ease-out 1 both}.motionless .celebration-motion{animation:none}@keyframes celebrate{0%{opacity:0;transform:scale(.6) rotate(-60deg)}75%{opacity:1;transform:scale(1.15) rotate(10deg)}100%{opacity:1;transform:scale(1) rotate(0)}}@media(prefers-reduced-motion:reduce){.celebration-motion{animation:none!important}}.award-badge{display:flex;gap:12px;align-items:center;padding:11px;border:1px dashed #b6bdb7;border-radius:10px}.award-badge.earned{border-style:solid;border-color:#d6b66a;background:#fff2d6}.award-badge>span{font-size:27px;color:#a27a2a}.award-badge small{display:block;font-size:11px;color:var(--sub);margin-top:4px}.proposal-card progress{width:100%;margin:12px 0 2px;accent-color:#43846d}.proposal-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:8px 0;font-size:13px}.notification-preview{border:1px solid #c6d5cb;background:#eef4ef;padding:14px;border-radius:15px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}.notification-preview small{font-size:10px;color:var(--sub)}.notification-preview strong{font-size:14px}.notification-preview p{font-size:13px}.proposal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:12px}.layout-habit{background:color-mix(in srgb,var(--habit) 7%,white);border-color:color-mix(in srgb,var(--habit) 18%,white)}.layout-compact .layout-habit{margin:0;padding:7px 4px;background:transparent;border:0;border-bottom:1px solid var(--colorline);border-radius:0}.layout-section{font-size:13px;font-weight:650;margin:17px 0 4px}.proposal-rest{padding:7px;background:#edf0ee;color:#617166;border-radius:8px;font-size:11px}.proposal-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px}.proposal-legend span{display:flex;align-items:center;gap:4px;text-transform:capitalize}.proposal-legend i{width:13px;height:13px;border:1px solid #b5c2b9;border-radius:3px}.proposal-app{padding-bottom:32px}.proposal-app button:disabled{opacity:.55}.state td{overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">H</div><div><strong>Habbits</strong><small>Zarya discovery · existing experience</small></div></div><div class="version"><a href="nooka-story-map.html">Nooka map ↗</a> · Source snapshot 673c344</div></header>
+<main>
+<section class="intro"><div><div class="eyebrow">Product discovery / current and proposed</div><h1>Habbits: current and proposed</h1><p>Explore the shipped habit tracker and Zarya’s candidate experiences. Each story opens a resettable prototype, with behavior rules, evidence and open questions.</p></div><span class="chip">Product review · synthetic data</span></section>
+<div class="map-filter" aria-label="Story scope"><button type="button" data-filter="all" aria-pressed="true">All stories</button><button type="button" data-filter="existing" aria-pressed="false">Existing · 17</button><button type="button" data-filter="proposed" aria-pressed="false">Proposed · 13</button><span class="filter-note">Proposals are hypotheses, not accepted requirements.</span></div><nav id="map" class="map" aria-label="Story map"></nav>
+<section class="workspace" id="workspace">
+<article class="panel detail" id="scenario"></article>
+<aside class="panel prototype"><div class="proto-head"><strong>Interactive prototype</strong><button id="reset">Reset scenario</button></div><div class="device" id="device"></div><div class="proto-foot" id="foot"></div></aside>
+</section>
+<p class="footer">Baseline behavior comes from Habbits source and tests. Proposed scenarios are research candidates, not validated user requirements. This browser uses disposable memory; device notifications and native flows are simulated.</p>
+</main>
+<script>
+const palette=['009688','1E88E5','5E35B1','D81B60','E53935','F4511E','FB8C00','43A047','00897B','6D4C41'];
+const today='2026-09-11';
+const sourceRoot='../../../../habbits/';
+const evidenceStatus='Existing · Behavior supported';
+const claimSources={"H01":[["lib/ui/widgets/habit_dialogs.dart"],["lib/ui/core/habit_colors.dart","lib/ui/widgets/habit_dialogs.dart"],["lib/domain/streak.dart","lib/domain/completion_stats.dart","test/ui/habit_list/habit_list_screen_test.dart"]],"H02":[["lib/data/services/database/habit_dao.dart"],["test/ui/habit_list/habit_list_screen_test.dart","lib/data/services/database/habit_dao.dart"]],"H03":[["lib/data/services/database/habit_dao.dart"],["lib/ui/habit_list/widgets/habit_card.dart","lib/ui/core/current_day.dart"],["lib/ui/widgets/day_strip.dart"]],"H04":[["lib/data/services/database/habit_dao.dart"],["test/ui/habit_list/habit_list_screen_test.dart"],["lib/domain/streak.dart"]],"H05":[["lib/domain/streak.dart"],["lib/domain/completion_stats.dart"],["lib/ui/widgets/heatmap_grid.dart","lib/domain/heatmap.dart"]],"H06":[["lib/ui/widgets/recent_days_list.dart"],["lib/domain/heatmap.dart","lib/ui/widgets/recent_days_list.dart"],["lib/ui/widgets/heatmap_grid.dart","lib/ui/widgets/day_strip.dart"]],"H07":[["lib/domain/streak.dart"],["lib/domain/streak.dart"],["lib/ui/core/current_day.dart","lib/domain/dates.dart"]],"H08":[["lib/ui/widgets/habit_dialogs.dart"],["lib/ui/habit_detail/habit_detail_screen.dart","lib/data/services/database/habit_dao.dart"],["lib/ui/widgets/habit_dialogs.dart"]],"H09":[["lib/ui/habit_list/habit_list_screen.dart"],["lib/domain/reorder.dart","lib/data/services/database/habit_dao.dart"],["lib/ui/habit_list/widgets/habit_card.dart","lib/data/services/database/habit_dao.dart"]],"H10":[["lib/ui/habit_detail/habit_detail_screen.dart"],["test/ui/habit_detail/habit_detail_screen_test.dart"],["lib/domain/reminder_schedule.dart"]],"H11":[["lib/ui/widgets/habit_dialogs.dart"],["lib/ui/habit_detail/habit_detail_screen.dart","lib/data/services/database/tables.dart"],[]],"H12":[["lib/domain/backup_codec.dart"],["lib/domain/backup_codec.dart"],["lib/ui/settings/settings_screen.dart"]],"H13":[["lib/domain/backup_codec.dart"],["lib/ui/settings/settings_screen.dart","lib/data/services/database/habit_dao.dart"],["lib/domain/backup_codec.dart"]],"H14":[["lib/domain/backup_codec.dart"],["test/domain/backup_codec_test.dart","test/ui/settings/settings_screen_test.dart"]],"H15":[["lib/ui/core/locale_controller.dart","lib/l10n/app_en.arb","lib/l10n/app_ru.arb"],["lib/ui/core/locale_controller.dart"],["lib/ui/habit_list/widgets/habit_card.dart"]],"H16":[["lib/ui/settings/settings_screen.dart"],["lib/ui/core/theme_controller.dart"],["lib/ui/core/habit_colors.dart"]],"H17":[["lib/ui/settings/settings_screen.dart"],["lib/ui/settings/settings_screen.dart","lib/domain/reminder_schedule.dart"],["lib/domain/reminder_schedule.dart"]]};
+const columns=[
+  ['Set up','Start tracking'],
+  ['Check in','Daily action'],
+  ['Review & correct','Understand progress'],
+  ['Manage habits','Change the routine'],
+  ['Data & settings','Maintain the app']
+];
+const stories=[
+  {id:'H01',column:0,title:'Create the first habit',screen:'home',fixture:'empty',summary:'Start with an empty list and create a habit with a name and a color.',steps:['Press +.','Enter a name and choose a color.','Save and observe the new card.'],rules:['The name is trimmed. An empty name closes the dialog without creating a habit.','Teal is the default color; ten curated colors are offered.','A new habit starts with no completions, a zero streak, and — for completion percentage.'],refs:['lib/ui/habit_list/habit_list_screen.dart','lib/ui/widgets/habit_dialogs.dart','test/ui/habit_list/habit_list_screen_test.dart']},
+  {id:'H02',column:0,title:'Add another habit',screen:'home',fixture:'normal',summary:'Keep multiple daily routines in a single list.',steps:['Press + and add a new habit.','Observe its position below the existing habits.','Toggle its check-off control independently.'],rules:['New habits receive a sort order after the largest existing sort order.','Each habit has independent completions.'],refs:['lib/data/services/database/habit_dao.dart','test/ui/habit_list/habit_list_screen_test.dart']},
+  {id:'H03',column:1,title:'Check off today',screen:'home',fixture:'normal',summary:'Record that Read has been completed today.',steps:['Find Read and press the circle on its card.','Observe the newest square, streak and completion percentage.','Press the circle again to reverse the check-off.'],rules:['One completion exists at most per habit and local calendar date.','The same button toggles insertion/deletion for the day shown.','The 14-day strip is read-only and oldest to newest.'],refs:['lib/ui/habit_list/widgets/habit_card.dart','lib/data/services/database/habit_dao.dart','test/ui/habit_list/habit_list_screen_test.dart']},
+  {id:'H04',column:1,title:'Undo today’s check-off',screen:'home',fixture:'done',summary:'Correct an accidental completion without entering the detail screen.',steps:['Read starts checked for today.','Press its filled check-off circle.','Confirm that the completion disappears and press again to restore it.'],rules:['A second check-off deletes today’s completion.','Other habits and dates are unaffected.','When today is undone, a streak through yesterday remains valid.'],refs:['lib/domain/streak.dart','lib/data/services/database/habit_dao.dart','test/ui/habit_list/habit_list_screen_test.dart']},
+  {id:'H05',column:2,title:'Review progress',screen:'detail',fixture:'normal',summary:'Open the habit details to understand consistency over time.',steps:['Inspect Read’s current streak and 30-day percentage.','Review the six-week heatmap.','Scroll through the last 30 days.'],rules:['The current streak ends today if checked, otherwise yesterday; a gap ends the run.','Completion percentage uses at most 30 days, anchored to first completion, excluding today until checked.','The six-week heatmap is read-only; future cells are blank.'],refs:['lib/domain/streak.dart','lib/domain/completion_stats.dart','lib/ui/habit_detail/habit_detail_screen.dart','lib/ui/widgets/heatmap_grid.dart']},
+  {id:'H06',column:2,title:'Backfill or correct a day',screen:'detail',fixture:'backfill',summary:'Record a completion that was missed on an earlier date.',steps:['Find an unchecked date in the recent-day list.','Tap its row. Observe changes to the heatmap and percentage.','Tap again to remove the record.'],rules:['The recent list contains 30 days, newest first.','Any date in that list may be toggled, even before habit creation.','Heatmap and day strip are projections of completion dates.'],refs:['lib/ui/widgets/recent_days_list.dart','lib/domain/heatmap.dart','test/ui/habit_detail/habit_detail_screen_test.dart']},
+  {id:'H07',column:2,title:'Keep a streak alive',screen:'detail',fixture:'streak',summary:'Explore the day boundary and the effect of a missing completion.',steps:['Read has a streak ending yesterday.','Check today, then undo it.','Uncheck yesterday to introduce a gap.'],rules:['An unchecked today does not break yesterday’s run.','A missing yesterday with today unchecked results in zero.','All comparisons use local dates; the real app advances today on midnight and resume.'],refs:['lib/domain/streak.dart','lib/ui/core/current_day.dart','test/domain/streak_test.dart']},
+  {id:'H08',column:3,title:'Rename or recolor',screen:'detail',fixture:'normal',summary:'Update the identity of an existing habit while retaining its history.',steps:['Press the edit icon.','Change the name and color, then Save.','Go back and observe the updated card.'],rules:['The edit dialog is pre-populated with the existing name and color.','Editing preserves completions and reminder.','Cancel or blank name makes no change.'],refs:['lib/ui/widgets/habit_dialogs.dart','lib/ui/habit_detail/habit_detail_screen.dart','test/ui/habit_detail/habit_detail_screen_test.dart']},
+  {id:'H09',column:3,title:'Reorder the home list',screen:'home',fixture:'normal',summary:'Arrange habits in the order that suits a routine.',steps:['Drag a habit card to another position, or use the reviewer’s up/down controls below.','Observe the new order.','Open a card and return to check that the order stays.'],rules:['Native Habbits uses long-press drag. The reviewer controls offer an accessible browser alternative.','Reorder rewrites sort orders to contiguous positions starting at zero.','Check-off and navigation do not reorder the list.'],refs:['lib/ui/habit_list/habit_list_screen.dart','lib/domain/reorder.dart','lib/data/services/database/habit_dao.dart','test/ui/habit_list/habit_list_screen_test.dart']},
+  {id:'H10',column:3,title:'Set or change a reminder',screen:'detail',fixture:'normal',summary:'Choose a daily local time for Read’s reminder.',steps:['Turn on Reminder and select a time.','Tap the reminder row to adjust it.','Turn the switch off to clear it.'],rules:['A disabled reminder has no stored time. Enabling starts the picker at 09:00.','Cancelling the picker leaves the previous setting unchanged.','The app schedules upcoming reminders over 14 days, skipping completed today or elapsed times, with a 64-notification cap.'],refs:['lib/ui/habit_detail/habit_detail_screen.dart','lib/domain/reminder_schedule.dart','test/ui/habit_detail/habit_detail_screen_test.dart']},
+  {id:'H11',column:3,title:'Delete a habit',screen:'detail',fixture:'normal',summary:'Remove a habit and its check-off history.',steps:['Press Delete.','Cancel once to confirm the habit remains.','Open Delete again and confirm; the detail screen closes.'],rules:['Deletion requires confirmation.','The habit and all completion history are removed permanently in Habbits.','Only synthetic prototype data is affected here.'],refs:['lib/ui/widgets/habit_dialogs.dart','lib/ui/habit_detail/habit_detail_screen.dart','test/ui/habit_detail/habit_detail_screen_test.dart']},
+  {id:'H12',column:4,title:'Export data',screen:'settings',fixture:'normal',summary:'Create a portable JSON snapshot with all habits and history.',steps:['Choose Export data.','The browser downloads a synthetic JSON backup.','Inspect its content in the state panel or downloaded file.'],rules:['The format uses app: habbits and version: 1.','The snapshot includes name, color, reminderTime, sortOrder, createdAt, and completion dates.','Native Habbits uses the OS share flow; this browser uses a file download.'],refs:['lib/domain/backup_codec.dart','lib/ui/settings/settings_screen.dart','test/ui/settings/settings_screen_test.dart']},
+  {id:'H13',column:4,title:'Restore from a backup',screen:'settings',fixture:'normal',summary:'Validate a backup and replace all currently stored habits.',steps:['Choose Import data, then select a JSON file or the reviewer’s sample backup below.','Cancel the replacement confirmation once.','Repeat and confirm Replace, then inspect the home list.'],rules:['Import validates the entire file before writing.','Confirmation is required and the effect is replace-all, including history.','Invalid files leave existing data untouched; duplicate completion dates are deduplicated.'],refs:['lib/domain/backup_codec.dart','lib/ui/settings/settings_screen.dart','test/ui/settings/settings_screen_test.dart']},
+  {id:'H14',column:4,title:'Reject an invalid backup',screen:'settings',fixture:'normal',summary:'Explore how a malformed backup is handled.',steps:['Choose Import data, then select the invalid sample from the reviewer controls.','Observe the error message.','Return to the list and verify all habits remain.'],rules:['The decoder checks the app, version, fields, dates, and reminder format.','No partial import occurs when validation fails.'],refs:['lib/domain/backup_codec.dart','test/domain/backup_codec_test.dart','test/ui/settings/settings_screen_test.dart']},
+  {id:'H15',column:4,title:'Change language',screen:'settings',fixture:'normal',summary:'Choose English, Russian, or the system language.',steps:['Tap Language and select Русский.','Navigate back to the home list to see Russian labels.','Return to settings and select English or System default.'],rules:['Habbits is localized in English and Russian.','System default follows the platform locale.','Habit names remain user-entered text.'],refs:['lib/ui/settings/settings_screen.dart','lib/ui/core/locale_controller.dart','test/ui/settings/settings_screen_test.dart']},
+  {id:'H16',column:4,title:'Change appearance',screen:'settings',fixture:'normal',summary:'Switch the habit tracker between light and dark themes.',steps:['Tap Theme and choose Dark.','Return to the home list and inspect habit colors.','Select Light or System again.'],rules:['The app offers System, Light, and Dark.','Theme selection is stored in the real app.','Habit colors remain the same, with different surface tint strength.'],refs:['lib/ui/settings/settings_screen.dart','lib/ui/core/habit_colors.dart','test/ui/settings/settings_screen_test.dart']},
+  {id:'H17',column:4,title:'Diagnose reminder delivery',screen:'settings',fixture:'permission',summary:'See why enabled reminders might not deliver.',steps:['Inspect the Notifications are off warning.','Use the simulation controls below the scenario rules to change permission or load 65 reminder habits.','Observe the warning appear or disappear.'],rules:['If at least one habit has a reminder and notifications are denied, settings shows a warning.','More than 64 reminder-enabled habits triggers a separate budget warning.','Habbits schedules the earliest pending reminders across all habits.'],refs:['lib/ui/settings/settings_screen.dart','lib/domain/reminder_schedule.dart','test/ui/settings/settings_screen_test.dart']}
+];
+const en={settings:'Settings',newHabit:'New habit',editHabit:'Edit habit',name:'Name',color:'Color',save:'Save',cancel:'Cancel',delete:'Delete',reminder:'Reminder',off:'Off',noHabits:'No habits yet. Tap + to add one.',streak:'Streak',percent:'30-day',today:'Today',export:'Export data',exportSub:'Save all habits and history to a JSON file',import:'Import data',importSub:'Replace all data from a JSON backup',language:'Language',system:'System default',theme:'Theme',systemTheme:'System',light:'Light',dark:'Dark',replace:'Replace',replaceTitle:'Replace all data?',invalid:"That file isn't a valid Habbits backup.",notifications:'Notifications are off',notificationBody:"Reminders won't fire until you enable notifications for Habbits in system settings.",budget:'Too many reminders',budgetBody:"No more than 64 reminders can be scheduled at once, so some habits won't notify. Turn off reminders on a few habits."};
+const ru={settings:'Настройки',newHabit:'Новая привычка',editHabit:'Изменить привычку',name:'Название',color:'Цвет',save:'Сохранить',cancel:'Отмена',delete:'Удалить',reminder:'Напоминание',off:'Отключено',noHabits:'Пока нет привычек. Нажмите +, чтобы добавить.',streak:'Серия',percent:'30 дней',today:'Сегодня',export:'Экспорт данных',exportSub:'Сохранить все привычки и историю в JSON-файл',import:'Импорт данных',importSub:'Заменить все данные из резервной копии JSON',language:'Язык',system:'Системный язык',theme:'Тема',systemTheme:'Системная',light:'Светлая',dark:'Тёмная',replace:'Заменить',replaceTitle:'Заменить все данные?',invalid:'Это не похоже на резервную копию Habbits.',notifications:'Уведомления отключены',notificationBody:'Напоминания не будут приходить, пока вы не включите уведомления для Habbits в настройках системы.',budget:'Слишком много напоминаний',budgetBody:'Одновременно можно запланировать не более 64 напоминаний, поэтому часть привычек не будет уведомлять.'};
+const dateShift=(date,delta)=>{const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+delta);return d.toISOString().slice(0,10)};
+const dateDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000);
+const makeHabit=(id,name,color,offsets=[],reminder=null,created=today,order=id-1)=>({id,name,color,dates:new Set(offsets.map(n=>dateShift(today,n))),reminder,created,order});
+function initial(kind){
+  let habits=[makeHabit(1,'Read','009688',[-1,-2,-3,-5,-6,-8,-10,-11,-13],null,dateShift(today,-20)),makeHabit(2,'Morning walk','1E88E5',[0,-1,-3,-4,-7,-9], '08:30',dateShift(today,-14)),makeHabit(3,'Stretch','5E35B1',[],null,dateShift(today,-4))];
+  if(kind==='empty')habits=[];
+  if(kind==='done')habits[0].dates.add(today);
+  if(kind==='backfill')habits[0]=makeHabit(1,'Read','009688',[-1,-3],null,dateShift(today,-2));
+  if(kind==='streak')habits[0]=makeHabit(1,'Read','009688',[-1,-2,-3],null,dateShift(today,-10));
+  return {habits,screen:'home',selected:1,lang:'system',theme:'system',permission:kind!=='permission',modal:null,toast:'',lastExport:null,pendingImport:null,changed:'Fixture prepared.'};
+}
+function stats(h){
+  const completed=h.dates;
+  const last=completed.has(today)?today:dateShift(today,-1);
+  let cursor=last,streak=0;
+  while(completed.has(cursor)){streak++;cursor=dateShift(cursor,-1)}
+  const first=[...completed].sort()[0];
+  const span=first?dateDiff(first,last)+1:0;
+  if(span<=0)return {streak,percent:null};
+  const window=Math.min(span,30),start=dateShift(last,1-window);
+  const count=[...completed].filter(d=>d>=start&&d<=last).length;
+  return {streak,percent:Math.round(100*count/window)};
+}
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tr=k=>(state.lang==='ru'?ru:en)[k];
+let selected=stories[0],state=initial('empty');
+const device=document.getElementById('device'),map=document.getElementById('map'),details=document.getElementById('scenario');
+const action=(name,label,classes='',attrs='')=>`<button type="button" class="${classes}" data-action="${name}" ${attrs}>${label}</button>`;
+const icon=(name,label,symbol)=>action(name,symbol,'icon',`aria-label="${esc(label)}" title="${esc(label)}"`);
+function renderMap(){
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===scopeFilter)));
+  map.innerHTML=columns.map(([title,sub],i)=>`<section class="column"><div class="activity">${title}<span>${sub}</span></div>${stories.filter(s=>s.column===i&&(scopeFilter==='all'||scopeFilter==='proposed'&&s.proposed||scopeFilter==='existing'&&!s.proposed)).map(s=>`<a class="story ${s.proposed?'proposed':''} ${s.id===selected.id?'active':''}" href="?scenario=${s.id}" ${s.id===selected.id?'aria-current="page"':''}><span class="sid">${s.id}</span><strong>${s.title}</strong><small>${s.proposed?'Proposed · Unverified':evidenceStatus+' · '+({home:'Home',detail:'Habit detail',settings:'Settings'})[s.screen]}</small></a>`).join('')}</section>`).join('');
+}
+function renderDetails(){
+  const index=stories.indexOf(selected);
+  const linksFor=(ruleIndex)=>(claimSources[selected.id]?.[ruleIndex]||selected.refs).map(r=>`<a href="${sourceRoot+r}" target="_blank" rel="noopener">${r.split('/').pop()} ↗</a>`).join('');
+  details.innerHTML=`<div class="eyebrow">${selected.id} · ${columns[selected.column][0]}</div><h2>${selected.title}</h2><span class="chip">${evidenceStatus}</span><p>${selected.summary}</p><h3>Try it</h3><ol>${selected.steps.map(s=>`<li>${s}</li>`).join('')}</ol><h3>Behavior claims</h3><ul>${selected.rules.map((s,i)=>`<li><strong>${claimSources[selected.id]?.[i]?.length===0?'Prototype limitation':'Existing · Supported behavior'}:</strong> ${s}<div class="source">${linksFor(i)}</div></li>`).join('')}</ul><h3>Evidence and open questions</h3><p>Implementation and test evidence support the behavior claims. User need, usability and benefit remain unverified; investigate these separately before carrying this behavior into Zarya.</p>${selected.id==='H17'?'<div class="quick"><button data-sim="permission">Toggle notification permission</button><button data-sim="budget">Load 65 enabled habits</button></div>':''}<div class="state"><details open><summary>Prototype state</summary><div id="state"></div></details></div><div class="navlinks">${index>0?`<a href="?scenario=${stories[index-1].id}">← ${stories[index-1].title}</a>`:'<span></span>'}${index<stories.length-1?`<a href="?scenario=${stories[index+1].id}">${stories[index+1].title} →</a>`:''}</div>`;
+}
+function updateState(){
+  const target=document.getElementById('state');
+  const importControls=['H13','H14'].includes(selected.id)&&state.modal?.kind==='import'?'<div class="quick"><button data-review-input="sample-valid">Use sample backup</button><button data-review-input="sample-invalid">Use invalid sample</button></div>':'';
+  const reorderControls=selected.id==='H09'?'<p class="note">Reviewer controls · alternative to native long-press drag</p><div class="quick">'+ordered().map((h,i)=>'<button data-review-move="'+h.id+':-1" '+(i===0?'disabled':'')+'>Move '+esc(h.name)+' up</button><button data-review-move="'+h.id+':1" '+(i===state.habits.length-1?'disabled':'')+'>Move '+esc(h.name)+' down</button>').join('')+'</div>':'';
+
+  target.innerHTML=`<p class="note">${esc(state.changed)} · Local date ${today} · ${state.habits.length} habits</p><table><thead><tr><th>Habit</th><th>Today</th><th>Streak</th><th>30-day</th><th>Reminder</th></tr></thead><tbody>${state.habits.slice(0,10).map(h=>{const s=stats(h);return `<tr><td>${esc(h.name)}</td><td>${h.dates.has(today)?'Done':'Open'}</td><td>${s.streak}</td><td>${s.percent===null?'—':s.percent+'%'}</td><td>${h.reminder||'Off'}</td></tr>`}).join('')}</tbody></table>${state.habits.length>10?'<p class="note">Showing first 10 habits.</p>':''}${reorderControls}${importControls}${state.lastExport?'<details><summary>Exported JSON</summary><pre style="font-size:11px;overflow:auto;white-space:pre-wrap">'+esc(state.lastExport)+'</pre></details>':''}`;
+}
+function ordered(){return state.habits.slice().sort((a,b)=>a.order-b.order)}
+function habit(){return state.habits.find(h=>h.id===state.selected)}
+function shade(h){return '--habit:#'+h.color}
+function cell(h,date){return `<span title="${date}" aria-label="${date}: ${date>today?'future':h.dates.has(date)?'completed':'not completed'}" class="cell ${date>today?'future':h.dates.has(date)?'on':''}"></span>`}
+function labelDate(date){return new Intl.DateTimeFormat(state.lang==='ru'?'ru':'en',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}
+function row(title,subtitle,act,extra=''){return `<button class="row" data-action="${act}"><span class="label"><strong>${esc(title)}</strong>${subtitle?`<small>${esc(subtitle)}</small>`:''}</span>${extra}</button>`}
+function home(){
+  return `<div class="appbar"><h2>Habbits</h2>${icon('settings',tr('settings'),'⚙')}</div><div class="appbody">${state.habits.length?ordered().map((h,i)=>{const s=stats(h),done=h.dates.has(today);return `<div class="habit" role="button" tabindex="0" aria-label="Open ${esc(h.name)}" data-action="detail:${h.id}" draggable="true" data-id="${h.id}" style="${shade(h)}"><div class="habit-main"><div class="habit-title">${esc(h.name)}</div><div class="stats"><span class="pill">${tr('streak')}: ${s.streak}</span><span class="pill">${s.percent===null?'—':s.percent+'%'}</span></div><div class="strip">${Array.from({length:14},(_,j)=>cell(h,dateShift(today,j-13))).join('')}</div></div>${action('toggle:'+h.id,done?'✓':'','check '+(done?'on':''),`aria-label="${done?'Undo':'Check off'} ${esc(h.name)}" aria-pressed="${done}"`)}</div>`}).join(''):'<div class="empty">'+tr('noHabits')+'</div>'}</div>${action('create','+','fab','aria-label="'+tr('newHabit')+'"')}`;
+}
+function detail(){
+  const h=habit();if(!h){state.screen='home';return home()}
+  const s=stats(h),monday=dateShift(today,-((new Date(today+'T00:00:00Z').getUTCDay()+6)%7));
+  const weeks=Array.from({length:6},(_,w)=>{const dates=Array.from({length:7},(_,d)=>dateShift(monday,(w-5)*7+d));const first=dates.find(d=>d.endsWith('-01'));const month=first||(!w?dates[0]:null);return `<div class="week"><span class="month">${month?new Intl.DateTimeFormat(state.lang==='ru'?'ru':'en',{month:'short',timeZone:'UTC'}).format(new Date(month+'T00:00:00Z')):''}</span>${dates.map(d=>cell(h,d)).join('')}</div>`}).join('');
+  return `<div class="appbar">${icon('home','Back','‹')}<h2>${esc(h.name)}</h2>${icon('edit',tr('editHabit'),'✎')}${icon('delete',tr('delete'),'⌫')}</div><div class="appbody detailbody" style="${shade(h)}"><div class="metric">${tr('streak')}: ${s.streak}</div><div class="metric">${tr('percent')}: ${s.percent===null?'—':s.percent+'%'}</div><div class="row"><button class="icon" data-action="time" aria-label="Change reminder time" ${!h.reminder?'disabled':''}>♧</button><span class="label" data-action="${h.reminder?'time':''}"><strong>${tr('reminder')}</strong><small>${h.reminder||tr('off')}</small></span>${action('reminder','<span></span>','switch '+(h.reminder?'on':''),`role="switch" aria-label="${tr('reminder')}" aria-checked="${!!h.reminder}"`)}</div><div class="heatmap" aria-label="Six-week completion heatmap">${weeks}</div>${Array.from({length:30},(_,i)=>{const d=dateShift(today,-i);return `<label class="row" data-action="date:${d}"><span class="label">${i===0?tr('today')+' · ':''}${labelDate(d)}</span><input type="checkbox" aria-label="${esc(labelDate(d))}" ${h.dates.has(d)?'checked':''}></label>`}).join('')}</div>`;
+}
+function settings(){
+  const count=state.habits.filter(h=>h.reminder).length;
+  return `<div class="appbar">${icon('home','Back','‹')}<h2>${tr('settings')}</h2></div><div class="appbody settingsbody">${count>64?`<div class="warning"><strong>${tr('budget')}</strong><br>${tr('budgetBody')}</div>`:''}${count&&!state.permission?`<div class="warning"><strong>${tr('notifications')}</strong><br>${tr('notificationBody')}</div>`:''}${row(tr('export'),tr('exportSub'),'export','↗')}${row(tr('import'),tr('importSub'),'import','↙')}${row(tr('language'),({system:tr('system'),en:'English',ru:'Русский'})[state.lang],'language','›')}${row(tr('theme'),({system:tr('systemTheme'),light:tr('light'),dark:tr('dark')})[state.theme],'theme','›')}</div>`;
+}
+function dialog(){
+  const m=state.modal;if(!m)return '';
+  let body='',title='',primary='',act='';
+  if(m.kind==='form'){
+    title=tr(m.edit?'editHabit':'newHabit');body=`<label>${tr('name')}<input id="habit-name" type="text" value="${esc(m.name)}" autocomplete="off"></label><label>${tr('color')}</label><div class="palette">${palette.map(c=>action('color:'+c,c===m.color?'✓':'','swatch '+(m.color===c?'chosen':''),`style="background:#${c}" aria-label="Color #${c}" aria-pressed="${m.color===c}"`)).join('')}</div>`;primary=tr('save');act='save-form';
+  } else if(m.kind==='delete'){title=state.lang==='ru'?'Удалить «'+habit().name+'»?':'Delete "'+habit().name+'"?';body='<p>'+(state.lang==='ru'?'Привычка и вся история отметок будут удалены без возможности восстановления.':'This permanently deletes the habit and all its check-off history. This cannot be undone.')+'</p>';primary=tr('delete');act='confirm-delete';
+  } else if(m.kind==='time'){title=tr('reminder');body=`<label>${tr('reminder')}<input id="reminder-time" type="time" value="${esc(m.value)}"></label>`;primary=tr('save');act='save-time';
+  } else if(m.kind==='language'||m.kind==='theme'){
+    title=tr(m.kind);const opts=m.kind==='language'?{system:tr('system'),en:'English',ru:'Русский'}:{system:tr('systemTheme'),light:tr('light'),dark:tr('dark')};
+    body=Object.entries(opts).map(([v,label])=>action(m.kind+':'+v,esc(label)+'<span>'+(state[m.kind==='language'?'lang':'theme']===v?'✓':'')+'</span>','option')).join('');
+  } else if(m.kind==='import'){title=tr('import');body='<p>Select a JSON file in the browser or use the reviewer fixture controls.</p>'+'<label style="display:block;margin-top:12px">Choose JSON file<input id="import-file" type="file" accept=".json,application/json" style="max-width:100%;margin-top:5px"></label>';
+  } else if(m.kind==='replace'){title=tr('replaceTitle');body=`<p>${state.lang==='ru'?'Все текущие привычки и история будут заменены содержимым файла.':'This will replace all current habits and history with the file’s contents.'} (${state.pendingImport.length} habits)</p>`;primary=tr('replace');act='confirm-import';}
+  return `<div class="sheet"><div class="dialog" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h3>${esc(title)}</h3>${body}<div class="actions">${action('cancel',tr('cancel'))}${primary?action(act,primary,'primary'):''}</div></div></div>`;
+}
+function renderDevice(){
+  const current=device.querySelector('.appbody');const scroll=current?.scrollTop||0;
+  device.classList.toggle('dark',state.theme==='dark'||state.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  device.innerHTML=(state.screen==='home'?home():state.screen==='detail'?detail():settings())+dialog()+(state.toast?`<div class="toast" role="status">${esc(state.toast)}</div>`:'');
+  if(device.querySelector('.appbody'))device.querySelector('.appbody').scrollTop=scroll;
+  for(const child of device.children)if(!child.classList.contains('sheet')&&!child.classList.contains('toast'))child.inert=Boolean(state.modal);
+  document.getElementById('foot').textContent='Fixture date: Friday, 11 September 2026. All changes stay in this browser session; reset restores the scenario.';
+  updateState();
+}
+function selectStory(id,replace=false,requested=null){
+  if(selectProposalRoute(id,requested,replace))return;
+  if(scopeFilter==='proposed')scopeFilter='all';
+  selected=stories.find(s=>s.id===id)||stories[0];state=initial(selected.fixture);state.screen=selected.screen;
+  const url=new URL(location.href);url.searchParams.set('scenario',selected.id);url.searchParams.delete('variant');
+  if(replace)history.replaceState(null,'',url);else if(location.search!==url.search)history.pushState(null,'',url);
+  renderMap();renderDetails();renderDevice();
+}
+function mutate(message){state.changed=message;state.toast='';renderDevice()}
+function toggle(h,d){
+  if(h.dates.has(d)){h.dates.delete(d);mutate('Removed '+h.name+' completion for '+d+'.')}else{h.dates.add(d);mutate('Recorded '+h.name+' completion for '+d+'.')}
+}
+function reorder(id,to){
+  const list=ordered(),index=list.findIndex(h=>h.id===id);
+  if(to<0||to>=list.length||index===to)return;
+  list.splice(to,0,list.splice(index,1)[0]);list.forEach((h,i)=>h.order=i);mutate('Habit order updated.');
+}
+function backup(){
+  return {app:'habbits',version:1,exportedAt:today+'T10:00:00.000Z',habits:ordered().map(h=>({name:h.name,color:parseInt('FF'+h.color,16),reminderTime:h.reminder,sortOrder:h.order,createdAt:h.created+'T08:00:00.000Z',completions:[...h.dates].sort()}))};
+}
+function parseBackup(raw){
+  const data=JSON.parse(raw);
+  if(data?.app!=='habbits'||data.version!==1||!Number.isFinite(Date.parse(data.exportedAt))||!Array.isArray(data.habits))throw Error('invalid');
+  const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+  return data.habits.map((h,i)=>{
+    if(!h||typeof h.name!=='string'||!h.name||!Number.isInteger(h.color)||!Number.isInteger(h.sortOrder)||!Number.isFinite(Date.parse(h.createdAt))||h.reminderTime!=null&&(typeof h.reminderTime!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(h.reminderTime))||!Array.isArray(h.completions)||!h.completions.every(validDate))throw Error('invalid');
+    return {id:i+1,name:h.name,color:(h.color>>>0).toString(16).padStart(8,'0').slice(-6),order:h.sortOrder,created:h.createdAt.slice(0,10),reminder:h.reminderTime??null,dates:new Set(h.completions)};
+  });
+}
+function prepareImport(raw){
+  try{state.pendingImport=parseBackup(raw);state.modal={kind:'replace'};state.toast='';renderDevice()}
+  catch{state.modal=null;state.pendingImport=null;state.toast=tr('invalid');state.changed='Backup rejected; existing data is unchanged.';renderDevice()}
+}
+function invoke(raw){
+  const [cmd,arg,delta]=raw.split(':');
+  if(!cmd)return;
+  if(cmd==='home'||cmd==='settings'){state.screen=cmd;state.modal=null;mutate('Opened '+cmd+'.');device.querySelector('.appbody').scrollTop=0;return}
+  if(cmd==='detail'){state.selected=Number(arg);state.screen='detail';mutate('Opened '+habit().name+'.');device.querySelector('.appbody').scrollTop=0;return}
+  if(cmd==='toggle'){toggle(state.habits.find(h=>h.id===Number(arg)),today);return}
+  if(cmd==='date'){toggle(habit(),arg);return}
+  if(cmd==='move'){reorder(Number(arg),ordered().findIndex(h=>h.id===Number(arg))+Number(delta));return}
+  if(cmd==='create'||cmd==='edit'){state.modal={kind:'form',edit:cmd==='edit',name:cmd==='edit'?habit().name:'',color:cmd==='edit'?habit().color:palette[0]};renderDevice();document.getElementById('habit-name').focus();return}
+  if(cmd==='color'){state.modal.name=document.getElementById('habit-name').value;state.modal.color=arg;renderDevice();return}
+  if(cmd==='save-form'){const name=document.getElementById('habit-name').value.trim(),m=state.modal;state.modal=null;if(!name){mutate('Blank name; no change.');return}if(m.edit){habit().name=name;habit().color=m.color;mutate('Habit updated; history retained.')}else{const id=Math.max(0,...state.habits.map(h=>h.id))+1;state.habits.push(makeHabit(id,name,m.color,[],null,today,Math.max(-1,...state.habits.map(h=>h.order))+1));mutate('Created '+name+'.')}return}
+  if(cmd==='cancel'){state.modal=null;state.pendingImport=null;mutate('Cancelled; no change.');return}
+  if(cmd==='delete'){state.modal={kind:'delete'};renderDevice();return}
+  if(cmd==='confirm-delete'){const name=habit().name;state.habits=state.habits.filter(h=>h.id!==state.selected);state.screen='home';state.modal=null;mutate('Deleted '+name+' and its history.');return}
+  if(cmd==='reminder'&&habit().reminder){habit().reminder=null;mutate('Reminder disabled.');return}
+  if(cmd==='reminder'||cmd==='time'){state.modal={kind:'time',value:habit().reminder||'09:00'};renderDevice();return}
+  if(cmd==='save-time'){const value=document.getElementById('reminder-time').value;if(value)habit().reminder=value;state.modal=null;mutate('Reminder set to '+(habit().reminder||'Off')+'.');return}
+  if(cmd==='language'||cmd==='theme'){if(arg){state[cmd==='language'?'lang':'theme']=arg;state.modal=null;mutate('Updated '+cmd+' to '+arg+'.')}else{state.modal={kind:cmd};renderDevice()}return}
+  if(cmd==='export'){state.lastExport=JSON.stringify(backup(),null,2);const url=URL.createObjectURL(new Blob([state.lastExport],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='habbits-prototype-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);mutate('Exported synthetic backup JSON.');return}
+  if(cmd==='import'){state.modal={kind:'import'};renderDevice();return}
+  if(cmd==='sample-valid'){prepareImport(JSON.stringify({app:'habbits',version:1,exportedAt:today+'T10:00:00Z',habits:[{name:'Drink water',color:0xFF1E88E5,sortOrder:0,createdAt:today+'T08:00:00Z',reminderTime:'08:00',completions:[today,dateShift(today,-1)]}]}));return}
+  if(cmd==='sample-invalid'){prepareImport('{"app":"habbits","version":2}');return}
+  if(cmd==='confirm-import'){state.habits=state.pendingImport;state.pendingImport=null;state.modal=null;state.changed='Replaced all habits and history.';state.toast=state.lang==='ru'?'Данные импортированы':'Imported '+state.habits.length+' habit'+(state.habits.length===1?'':'s');renderDevice()}
+}
+const proposalReports={
+  awards:'../research/habits-achievements-emotional-feedback.md',
+  schedules:'../research/habits-scheduling-recurrence.md',
+  rest:'../research/habits-context-graduation-reminders-ux.md'
+};
+const evidenceLinks={
+  streak:['Logged streak experiments','https://academic.oup.com/jcr/article/49/6/1095/6623414'],
+  feedback:['Reward and intrinsic motivation meta-analysis','https://pubmed.ncbi.nlm.nih.gov/10589297/'],
+  gamification:['STEP UP randomized trial','https://pmc.ncbi.nlm.nih.gov/articles/PMC6735420/'],
+  motion:['WCAG animation from interactions','https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html'],
+  rrule:['RFC 5545 recurrence rules','https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10'],
+  recurrenceSet:['RFC 5545 recurrence set','https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3'],
+  local:['Habbits current local-date semantics','../../../../habbits/CONTEXT.md'],
+  habit:['Lally et al., real-world automaticity study','https://doi.org/10.1002/ejsp.674'],
+  tracking:['Epstein et al., lived informatics and tracking lapses','https://doi.org/10.1145/2750858.2804250'],
+  reminders:['Stawarz et al., habit formation technologies','https://doi.org/10.1145/2702123.2702230'],
+  flexible:['Beshears et al., routine and flexible exercise','https://pubmed.ncbi.nlm.nih.gov/35001975/'],
+  intention:['Gollwitzer, implementation intentions','https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/c/6235/files/2019/02/gollwitzer-1999-implementation-intentions.pdf'],
+  trackingEnd:['Epstein et al., life after tracking','https://pmc.ncbi.nlm.nih.gov/articles/PMC5428074/'],
+  apple:['Apple notification scheduling','https://developer.apple.com/documentation/usernotifications/scheduling-a-notification-locally-from-your-app'],
+  android:['Android notification design','https://developer.android.com/develop/ui/views/notifications'],
+  wcag:['WCAG 2.2 accessibility criteria','https://www.w3.org/TR/WCAG22/']
+};
+function proposal(id,column,title,goal,report,variants,steps,claims,questions,experiment){
+  return {id,column,title,summary:goal,proposed:true,report,variants,steps,claims,questions,experiment};
+}
+const proposedStories=[
+  proposal('P01',0,'Describe why and when a habit matters','Make a habit meaningful and easy to recognize in its everyday context.','rest',
+    [['free','Free-text description'],['cue','Guided why / when / where']],
+    ['Open the habit details and edit its context.','Write why you want the habit and when or where it fits.','Save and reopen the details to see the stored context.'],
+    [['Supported research','If-then planning can help translate intentions into action. Stable cues matter for automaticity. These findings do not establish which description form will work in Zarya.',['intention','habit']],['Proposed · Unverified','Optional free text or guided prompt fields help people personalize a habit without adding setup friction.',[]]],
+    ['Should the field be a single description, structured optional prompts, or a single description with prompts?','Does context show on the home card, in details only, or in reminder copy when explicitly chosen?','Is an edit to habit context part of history or simply current metadata?'],
+    'Give participants the same real habit to set up in both designs; compare completion time, meaningful cue specificity, perceived burden, and later recall.'),
+  proposal('P02',0,'Choose regular scheduled days','Track a habit on the days it is intended to happen.','schedules',
+    [['daily','Daily habit'],['weekdays','Selected weekdays']],
+    ['Choose Monday, Wednesday and Friday in the weekday variant.','Preview this week, then mark the due day complete.','Click a rest day to see the candidate policy.'],
+    [['Supported behavior','Habbits currently allows one completion per local date and calculates an unbroken run of calendar days.',['local']],['Supported standard','RFC 5545 can express weekly BYDAY recurrence.',['rrule']],['Proposed · Unverified','Only scheduled opportunities count for the scheduled streak and completion rate; rest days remain neutral, and off-schedule completions require a product decision.',[]]],
+    ['Should an unscheduled day allow an extra completion? If yes, does it contribute only to total history or to the intended goal?','Should skipped or excused scheduled days count as misses, be neutral, or have a distinct status?','When does a scheduled day become missed?'],
+    'Compare whether users can explain which days are due, interpret rest days, and recover after missing a scheduled opportunity.'),
+  proposal('P03',0,'Choose a flexible weekly goal','Aim for a number of days per week without committing to exact weekdays.','schedules',
+    [['quota','Three days per week'],['fixed','Three fixed weekdays']],
+    ['Mark several days across a sample week.','Compare the goal progress and whether a late completion can still fulfill it.','Change the target to see the candidate week framing.'],
+    [['Supported research','An exercise incentive experiment comparing rigid and flexible time windows provides some evidence that timing flexibility can affect behavior; applicability to this metric is uncertain.',['flexible']],['Proposed · Unverified','A quota means N distinct completed local dates within a defined week, with optional reminders; fixed schedule and quota are different goal types.',[]]],
+    ['Should a week start on Monday or follow user locale/settings?','Can quota be fulfilled on any days, including consecutive days?','Do over-target completions remain visible and how do weekly streaks work?','What is the effect of changing target midweek?'],
+    'Ask participants to choose the better model for daily reading, three gym visits, and weekly chores; check whether they correctly predict success on Sunday.'),
+  proposal('P04',0,'Preview calendar recurrence','Inspect the actual dates generated by a recurrence rule before committing.','schedules',
+    [['weekly','Every N weeks on weekdays'],['monthly','Monthly recurrence']],
+    ['Choose a start date and a supported recurrence pattern.','Inspect its RRULE and the next eight occurrences.','Try a monthly day 31 or the first Monday to see the difference.'],
+    [['Supported standard','RFC 5545 defines FREQ, INTERVAL, BYDAY, BYMONTHDAY, BYSETPOS, COUNT and UNTIL; invalid calendar dates do not produce occurrences.',['rrule']],['Proposed · Unverified','Expose a compact schedule editor and show a readable date preview, rather than asking users to type RRULE. This prototype implements a small explicit subset.',[]]],
+    ['Which frequency patterns are needed enough to warrant exposure?','Should a monthly habit on the 31st skip short months or shift to the last day?','What should happen when timezone changes or local reminder time is invalid?'],
+    'Provide concrete dates for users to predict after configuring weekly or monthly patterns; compare prediction with the preview.'),
+  proposal('P05',2,'Change a schedule or excuse one occurrence','Allow a routine to evolve without rewriting what already happened.','schedules',
+    [['prospective','Change from today'],['retroactive','Reinterpret all history']],
+    ['Switch a Monday/Wednesday/Friday plan to Tuesday/Thursday.','Compare the resulting denominator and whether past dates change.','Excuse one missed opportunity and review the recalculated rate.'],
+    [['Supported standard','The calendar recurrence set supports explicit additions and exclusions; history versioning and habit-specific accounting remain application policy.',['recurrenceSet']],['Proposed · Unverified','Version schedules prospectively and consider an explicit excuse state; show a competing recalculation approach as a research alternative.',[]]],
+    ['Do users expect schedule changes to alter earlier metrics?','Can an excuse be edited or undone, and does it preserve or merely pause a streak?','Should a past edit update all achievement eligibility and sync records?'],
+    'Test comprehension using a missed Wednesday, a schedule change on Friday, and one excused day; ask participants to explain resulting stats.'),
+  proposal('P06',1,'Celebrate a check-off','Make completing a habit feel satisfying without adding unnecessary friction.','awards',
+    [['quiet','Quiet confirmation'],['celebrate','Brief celebration'],['motionless','Celebration without motion']],
+    ['Check off Read.','Try undoing and checking it off again.','Switch feedback variant and repeat from the same fixture.'],
+    [['Supported research','Informational positive feedback can improve intrinsic motivation in some settings; a four-week habit technology study found positive reinforcement ineffective. Effects depend on type and context.',['feedback','reminders']],['Supported accessibility','Nonessential interaction animation should be disableable, with motion preferences respected.',['motion']],['Approved product decision · User','Everyday satisfaction with occasional excitement is the emotional direction.',[]],['Approved product decision · User','Use a satisfying microanimation on each completion and more expressive celebrations for significant milestones.',[]],['Approved product decision · User','Offer quiet and expressive feedback modes; always respect operating-system reduced-motion preferences.',[]],['Proposed · Unverified','These feedback modes may feel satisfying without slowing or distracting from repeated logging. The prototypes illustrate the alternatives; user outcome evidence remains unverified.',[]]],
+    ['How should undo and recheck interact with ordinary feedback?','Which duration, motion, and visual treatment feel satisfying without becoming distracting?','Which events qualify for milestone celebration? See P07.'],
+    'Compare the variants with the same fixture; observe logging latency, annoyance, delight, accessibility, and whether repeated check-offs become a reward exploit.'),
+  proposal('P07',2,'Collect achievements and milestones','Recognize effort over time without making badges the primary reason to track.','awards',
+    [['cumulative','Cumulative milestones'],['streak','Streak milestones']],
+    ['Inspect progress toward the next badge.','Complete the habit, open Achievements, undo, and recheck.','Compare whether the badge is currently eligible and whether the celebration repeats.'],
+    [['Supported research','A step-count trial found benefit from a specific social points/levels intervention; the effect does not establish that achievement badges improve private habit tracking.',['gamification']],['Supported research','Expected contingent rewards can undermine intrinsic motivation in some settings; positive feedback has a different evidence profile.',['feedback']],['Approved product decision · User','Include cumulative effort, consistency, personal improvement, recovery and graduation achievements. Defer experience points and levels.',[]],['Approved product decision · User','Recognize both individual habit journeys and progress across the user’s habits.',[]],['Approved product decision · User','Derive achievement eligibility from corrected history; restoring eligibility must not replay a celebration.',[]],['Approved product decision · User','Begin with six families: getting started, dedication (10/25/50/100 per habit; 100/500/1000 globally), consistency (7/30/100 scheduled opportunities), personal best, resilience and graduation (1/3/5 acquired globally). Thresholds are candidates for validation.',[]],['Approved product decision · User','Use evolving badges with visible next-tier progress. Show progression achievements openly and reveal special achievements as surprises.',[]],['Approved product decision · User','Provide brief milestone celebrations on Today, habit-specific achievements in habit details, and a dedicated collection grouped by global achievements and habits. Give each family a recognizable evolving symbol.',[]],['Proposed · Unverified','The approved prototype direction may make progress meaningful; thresholds, usability and emotional effect still require user validation.',[]]],
+    ['What global consistency criteria are meaningful, if any?','Which thresholds and special achievement triggers feel meaningful in practice?','How should correction, deletion and cross-device celebration delivery work?','How should consistency and personal best account for schedule changes and flexible weekly goals?'],
+    'Compare perceived meaning and motivation of cumulative vs streak milestones, and evaluate repeated undo/recheck and corrections of imported history.'),
+  proposal('P08',2,'Recover after a missed opportunity','Return to a habit after a gap without falsifying history.','awards',
+    [['strict','Strict current streak'],['comeback','Comeback acknowledgement']],
+    ['Review a habit with a missed day.','Record today’s completion.','Undo or backfill if the earlier day was actually completed.'],
+    [['Supported research','Experiments find that logged streak continuity can affect later engagement independently of underlying behavior; repair can attenuate the effect.',['streak']],['Supported research','A single missed opportunity did not materially affect habit formation in Lally et al.’s sample. This does not imply all lapses are equivalent.',['habit']],['Proposed · Unverified','Preserve real completion history while testing a comeback message or a strictly measured current streak.',[]]],
+    ['Do users want a reset, a neutral recovery message, a skip, or an explicit repair action?','Should an achievement reflect long-term cumulative effort rather than uninterrupted runs?','How to prevent gamified pressure and avoid hiding gaps?'],
+    'Observe reactions to identical missed-day fixtures and subsequent logging. Ask what the streak and comeback message mean; test return intention without treating it as achieved behavior.'),
+  proposal('P09',3,'Mark a habit as acquired','End daily tracking when the user feels the routine is established, while retaining its history.','rest',
+    [['graduate','Mark as acquired'],['pause','Pause tracking']],
+    ['Open the habit’s status controls.','Mark it acquired or paused; observe that it leaves the active list and reminders stop.','Open the history and reactivate it.'],
+    [['Supported research','Automaticity develops at different rates; tracking lapses and ending tracking are normal. A fixed number of days cannot establish that an individual habit is acquired.',['habit','tracking','trackingEnd']],['Proposed · Unverified','Acquired is a deliberate user-confirmed status that preserves completion history and may freeze a summary; pause is a distinct alternative to test.',[]]],
+    ['Does the user mean acquired, archived, paused, or simply no longer interested?','Should reminders disable automatically, and should reactivation restore settings?','Should stats freeze at graduation, keep deriving against today, or separate historical snapshots from active metrics?'],
+    'Explore the concept with users who no longer need tracking or have lapsed. Check comprehension, sense of accomplishment, and later reactivation behavior.'),
+  proposal('P10',3,'Change reminder schedule','Deliver reminders at relevant times even when habit due dates differ.','schedules',
+    [['coupled','Only on habit due dates'],['independent','Independent reminder pattern']],
+    ['Set reminder time and reminder weekdays.','Preview the next week with a Monday/Wednesday/Friday habit.','Complete today or turn off reminders and check the queue.'],
+    [['Supported behavior','Current Habbits derives future local notifications, skips today when already done or elapsed, and caps pending notifications.',['local']],['Supported platform constraint','Native platforms expose local notification scheduling and permissions, which differ by device.',['apple','android']],['Proposed · Unverified','Tie reminder occurrence dates to a habit schedule by default, or allow an independent pattern where users need one.',[]]],
+    ['Should reminder timing and habit due schedule be independent?','Can there be several reminders per occurrence, and are completed habits suppressed?','How should travel, DST, notification permission and pending capacity be managed?'],
+    'Ask participants to configure reminders for a three-day schedule and predict next notifications; validate on-device scheduling, restart, permission denial and timezone changes.'),
+  proposal('P11',3,'Personalize reminder text','Choose a reminder that explains the cue, reason or desired action.','rest',
+    [['generic','Default reminder'],['custom','Custom text']],
+    ['Edit the habit’s reminder message.','Save and preview the simulated notification.','Clear the field or hide sensitive preview content.'],
+    [['Supported research','Reminder-based repetition and event/context cues may have different effects on automaticity; custom reminder effectiveness has not been demonstrated by this evidence.',['reminders']],['Supported platform capability','Native notifications can carry app-supplied content.',['apple','android']],['Proposed · Unverified','Allow an optional message with a safe default and a preview; private context should be explicitly selected for notification display.',[]]],
+    ['Should the message be per habit, per reminder, or generated from user-selected context?','What fallback applies for blank text or long text?','What should a lock-screen preview show by default, and what settings control privacy?'],
+    'Ask users to customize a realistic reminder, recall the intended action, and review it with lock-screen privacy on and off; test actual device rendering separately.'),
+  proposal('P12',1,'Scan a day of habits','Make it easy to understand what is due and take the next action.','rest',
+    [['cards','Summary cards'],['sections','Due / completed / rest sections'],['compact','Compact list']],
+    ['Review a day with due, completed, and unscheduled habits.','Complete or undo a due habit.','Compare how quickly you can find the next unfinished habit.'],
+    [['Supported current behavior','Habbits shows tinted cards with check-off controls, streak, completion rate and a recent-day strip.',['local']],['Proposed · Unverified','A schedule-aware Today screen may improve findability; alternative grouping, information density, and progress visibility require direct evaluation.',[]]],
+    ['Should completed habits remain in place or move to a Done section? How visible are rest-day habits?','Should users see all habits or only scheduled today; where is the full library?','Which metrics deserve home-screen space versus detail?'],
+    'Compare identical fixtures at narrow and wide layouts, using task success, time, mistaken check-offs and accessibility checks. Do not equate preference with performance.'),
+  proposal('P13',2,'Read progress without relying on color','Make a habit’s recent activity interpretable with or without a visual heatmap.','rest',
+    [['heatmap','Calendar heatmap with legend'],['summary','Text summary and day list']],
+    ['Review a scheduled week with completed, missed, rest and excused days.','Toggle yesterday’s record and compare the summary.','Inspect the same statuses using the text labels.'],
+    [['Supported accessibility','WCAG calls for information conveyed by color to be available by other means, sufficient contrast, and appropriate controls.',['wcag']],['Proposed · Unverified','A calendar with explicit labels or a text-first summary may improve comprehension, especially once non-daily schedules add more states.',[]]],
+    ['Which indicators communicate due, missed, rest and excused states without ambiguity?','Should the home and detail surfaces reveal the same data at different densities?','How should screen readers narrate historical activity?'],
+    'Test status interpretation without color, with a screen reader, and at larger text sizes; compare wrong interpretations and time.'),
+];
+stories.push(...proposedStories);
+let proposalVariant=null,proposalState=null,scopeFilter='all';
+const proposalDates=Array.from({length:7},(_,i)=>dateShift(today,i-4));
+const weekdays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const ordinal=date=>((new Date(date+'T00:00:00Z').getUTCDay()+6)%7);
+const dateTitle=d=>new Intl.DateTimeFormat('en',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
+const weekdayList=days=>days.map(d=>weekdays[d]).join(', ');
+function startProposal(s,requested){
+  proposalVariant=s.variants.some(([v])=>v===requested)?requested:s.variants[0][0];
+  const clock=today;
+  proposalState={
+    clock,change:'Fixture prepared.',name:'Read',description:'Read 10 pages after breakfast to make space for learning.',why:'Make space for learning',when:'After breakfast',where:'At the kitchen table',
+    editing:false,done:false,dates:new Set([dateShift(today,-4),dateShift(today,-3)]),
+    days:proposalVariant==='daily'?[0,1,2,3,4,5,6]:[0,2,4],target:3,
+    rrStart:proposalVariant==='weekly'?'2026-09-07':'2026-01-31',rrInterval:1,rrPattern:proposalVariant==='monthly'?'month-day':'weekly',rrDays:[0,2,4],rrMonthDay:31,
+    newDays:[1,3],changedSchedule:false,excused:new Set(),
+    feedback:false,shown:false,showCount:0,eligible:false,awardShelf:false,
+    status:'active',statusView:false,reminder:true,originalReminder:true,reminderTime:'09:00',reminderDays:[0,1,2,3,4,5,6],custom:'After breakfast, read 10 pages.',private:false,
+    layoutHabits:[{name:'Read',hint:'Mon, Wed, Fri',status:'due',color:'009688'},{name:'Morning walk',hint:'Daily',status:'done',color:'1E88E5'},{name:'Stretch',hint:'Tue, Thu',status:'rest',color:'5E35B1'},{name:'Practice guitar',hint:'Fri',status:'due',color:'F4511E'}],
+    reduceMotion:proposalVariant==='motionless',modal:null
+  };
+  if(s.id==='P02')proposalState.dates=new Set([proposalDates[0],proposalDates[1]]);
+  if(s.id==='P03')proposalState.dates=new Set([proposalDates[0]]);
+  if(s.id==='P05')proposalState.dates=new Set([proposalDates[0]]);
+  if(s.id==='P08')proposalState.dates=new Set([proposalDates[0],proposalDates[1],proposalDates[2]]);
+  if(s.id==='P13'){proposalState.days=[0,1,2,4];proposalState.dates=new Set([proposalDates[0]]);proposalState.excused.add(proposalDates[2]);}
+}
+const pbtn=(cmd,label,classes='proposal-button',attrs='')=>`<button type="button" class="${classes}" data-proposal-action="${cmd}" ${attrs}>${label}</button>`;
+const pinput=(label,id,value,type='text')=>`<label class="proposal-field">${esc(label)}<input id="${id}" type="${type}" value="${esc(value)}"></label>`;
+const ptextarea=(label,id,value)=>`<label class="proposal-field">${esc(label)}<textarea id="${id}" rows="3">${esc(value)}</textarea></label>`;
+function proposalHeader(title,sub=''){
+  return `<div class="appbar"><h2>${esc(title)}</h2><span class="proposal-app-tag">Concept</span></div><div class="appbody detailbody proposal-app">${sub?'<p class="proposal-sub">'+esc(sub)+'</p>':''}`;
+}
+function proposalCard(title,body){return `<section class="proposal-card"><strong>${esc(title)}</strong>${body}</section>`}
+function pstatus(label,value){return `<div class="proposal-metric"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`}
+function dayPicker(days,cmd){return `<div class="proposal-week">${weekdays.map((label,i)=>pbtn(cmd+':'+i,label,'proposal-day '+(days.includes(i)?'picked':''),`aria-pressed="${days.includes(i)}"`)).join('')}</div>`}
+function scheduled(date){
+  const p=proposalState;
+  if(selected.id==='P05'&&p.changedSchedule){
+    if(proposalVariant==='retroactive'||date>=p.clock)return p.newDays.includes(ordinal(date));
+  }
+  return p.days.includes(ordinal(date));
+}
+function dayState(d,quota=false){
+  const p=proposalState;
+  if(d>p.clock)return 'future';
+  if(p.dates.has(d))return scheduled(d)||quota?'done':'extra';
+  if(p.excused.has(d))return 'excused';
+  if(!scheduled(d)&&!quota)return 'rest';
+  return d===p.clock?'due':'missed';
+}
+function weekCalendar(quota=false,clickable=true){
+  return `<div class="proposal-calendar">${proposalDates.map(d=>{const state=dayState(d,quota);return `<div class="proposal-date"><span>${weekdays[ordinal(d)]}</span>${clickable?pbtn('date:'+d,String(Number(d.slice(-2))),'proposal-day state-'+state,`aria-label="${dateTitle(d)}: ${state}" ${state==='future'?'disabled':''}`):`<span class="proposal-day state-${state}">${Number(d.slice(-2))}</span>`}<small>${state}</small></div>`}).join('')}</div>`;
+}
+function statsForSchedule(){
+  const p=proposalState;
+  const eligible=proposalDates.filter(d=>(d<p.clock||d===p.clock&&p.dates.has(d))&&scheduled(d)&&!p.excused.has(d));
+  const finished=eligible.filter(d=>p.dates.has(d)).length;
+  let streak=0;
+  for(const d of [...eligible].reverse()){if(!p.dates.has(d))break;streak++;}
+  return {finished,elapsed:eligible.length,streak,rate:eligible.length?Math.round(finished*100/eligible.length):null};
+}
+function schedulePreview(){
+  const p=proposalState,dt=p.rrStart,interval=p.rrInterval;
+  if(!dt||!interval||interval<1)return {rule:'Choose a valid date and interval',dates:[]};
+  const dayTokens=['MO','TU','WE','TH','FR','SA','SU'];
+  let rule;
+  if(p.rrPattern==='weekly')rule='FREQ=WEEKLY;INTERVAL='+interval+';BYDAY='+p.rrDays.map(d=>dayTokens[d]).join(',')+';WKST=MO';
+  else if(p.rrPattern==='month-day')rule='FREQ=MONTHLY;INTERVAL='+interval+';BYMONTHDAY='+p.rrMonthDay;
+  else if(p.rrPattern==='month-ordinal')rule='FREQ=MONTHLY;INTERVAL='+interval+';BYDAY=1MO';
+  else rule='FREQ=DAILY;INTERVAL='+interval;
+  if(p.rrPattern==='weekly'&&!p.rrDays.length)return {rule:'Select at least one weekday',dates:[]};
+  const dates=[];
+  const baseMonday=dateShift(dt,-ordinal(dt));
+  const first=new Date(dt+'T00:00:00Z');
+  for(let n=0;n<3660&&dates.length<8;n++){
+    const d=dateShift(dt,n),dayOfMonth=Number(d.slice(-2)),dow=ordinal(d),current=new Date(d+'T00:00:00Z');
+    const monthIndex=(current.getUTCFullYear()-first.getUTCFullYear())*12+current.getUTCMonth()-first.getUTCMonth();
+    const matches=p.rrPattern==='weekly'?Math.floor(dateDiff(baseMonday,d)/7)%interval===0&&p.rrDays.includes(dow):p.rrPattern==='month-day'?monthIndex%interval===0&&dayOfMonth===p.rrMonthDay:p.rrPattern==='month-ordinal'?monthIndex%interval===0&&dow===0&&dayOfMonth<=7:n%interval===0;
+    if(matches)dates.push(d);
+  }
+  return {rule,dates};
+}
+function notificationDates(){
+  const p=proposalState,days=proposalVariant==='coupled'?p.days:p.reminderDays;
+  if(!p.reminder||p.status!=='active')return [];
+  return Array.from({length:14},(_,i)=>dateShift(p.clock,i)).filter(d=>days.includes(ordinal(d))&&!(d===p.clock&&p.done));
+}
+function notificationPreview(){
+  const p=proposalState;
+  let message=proposalVariant==='custom'&&p.custom.trim()?p.custom.trim():'Time to check in';
+  if(p.private)message='Reminder';
+  return proposalCard('Notification preview',`<div class="notification-preview"><small>Habbits · ${esc(p.reminderTime)}</small><strong>${p.private?'Habbits':esc(p.name)}</strong><p>${esc(message)}</p></div>`);
+}
+function readPInputs(){
+  const p=proposalState;
+  for(const key of ['description','why','when','where','rrStart','reminderTime','custom']){
+    const el=document.getElementById('p-'+key);
+    if(el)p[key]=el.value;
+  }
+  for(const key of ['target','rrInterval','rrMonthDay']){
+    const el=document.getElementById('p-'+key);
+    if(el){const value=Number(el.value);if(Number.isFinite(value))p[key]=Math.max(1,Math.min(key==='target'?7:key==='rrMonthDay'?31:12,value))}
+  }
+}
+function renderProposalMapCard(h){
+  const button=h.status==='rest'?'<span class="proposal-rest">Rest day</span>':pbtn('layout-toggle:'+h.name,h.status==='done'?'✓':'○','proposal-check',`aria-label="${h.status==='done'?'Undo':'Complete'} ${esc(h.name)}" aria-pressed="${h.status==='done'}"`);
+  return `<div class="layout-habit" style="--habit:#${h.color}"><div><strong>${esc(h.name)}</strong><small>${esc(h.hint)} · ${esc(h.status)}</small></div>${button}</div>`;
+}
+function renderProposedDevice(){
+  const p=proposalState,id=selected.id;
+  const before=device.querySelector('.appbody')?.scrollTop||0;
+  let html='';
+  if(id==='P01'){
+    html=proposalHeader('Read','Your habit context')+proposalCard('What you want to do','<p>Read 10 pages</p>');
+    if(p.editing){
+      html+=proposalVariant==='free'?ptextarea('Description','p-description',p.description):ptextarea('Why does this matter?','p-why',p.why)+pinput('When will it happen?','p-when',p.when)+pinput('Where?','p-where',p.where);
+      html+=`<div class="proposal-actions">${pbtn('cancel-context','Cancel','secondary')}${pbtn('save-context','Save description')}</div>`;
+    }else{
+      html+=proposalVariant==='free'?proposalCard('Description',`<p>${esc(p.description)||'No description'}</p>`):proposalCard('My reason',`<p>${esc(p.why)}</p>`)+proposalCard('When / where',`<p>${esc(p.when)} · ${esc(p.where)}</p>`);
+      html+=pbtn('edit-context','Edit context');
+    }
+  }else if(id==='P02'||id==='P03'){
+    const quota=id==='P03'&&proposalVariant==='quota',sum=statsForSchedule();
+    const goalCount=quota?[...p.dates].filter(d=>proposalDates.includes(d)).length:sum.finished;
+    const closed=p.clock>proposalDates.at(-1),weekStatus=closed?(goalCount>=p.target?'Met · closed':'Missed · closed'):(goalCount>=p.target?'Met so far':'In progress');
+    html=proposalHeader(quota?'Weekly goal':'Habit schedule','Read · week of 7 September');
+    if(quota)html+=proposalCard('Distinct days per week',pinput('Days each week (1–7)','p-target',p.target,'number')+pbtn('refresh','Update goal'));
+    else html+=proposalCard('Scheduled weekdays',dayPicker(p.days,'day'));
+    html+=weekCalendar(quota);
+    html+=`<div class="proposal-metrics">${pstatus(quota?'Days logged':'Due dates completed',quota?`${goalCount} / ${p.target}`:`${sum.finished} / ${sum.elapsed}`)}${pstatus(quota?'Weekly goal': 'Due-date rate',quota?weekStatus:(sum.rate===null?'—':sum.rate+'%'))}${quota?pstatus('Week',closed?'Closed':'Open'):pstatus('Due-day streak',sum.streak)}</div>`;
+    html+=(closed?'<p class="proposal-sub">The fixture week is closed. Review its final result or correct an earlier record.</p>':pbtn('toggle-today',p.dates.has(p.clock)?'Undo today':'Complete today'))+'<p class="proposal-sub">'+(quota?'Candidate goal counts distinct completed days Monday–Sunday.':'Rest days are neutral; the current unchecked due date remains open until the end of the day. Off-schedule logs remain in history.')+'</p>';
+  }else if(id==='P04'){
+    const preview=schedulePreview();
+    html=proposalHeader('Schedule editor','Restricted recurrence preview');
+    html+=pinput('Earliest date','p-rrStart',p.rrStart,'date')+pinput('Repeat interval (1–12)','p-rrInterval',p.rrInterval,'number');
+    html+=`<label class="proposal-field">Repeat pattern<select id="p-rrPattern"><option value="daily" ${p.rrPattern==='daily'?'selected':''}>Daily</option><option value="weekly" ${p.rrPattern==='weekly'?'selected':''}>Weekly</option><option value="month-day" ${p.rrPattern==='month-day'?'selected':''}>Monthly on a date</option><option value="month-ordinal" ${p.rrPattern==='month-ordinal'?'selected':''}>First Monday of the month</option></select></label>`;
+    if(p.rrPattern==='weekly')html+=dayPicker(p.rrDays,'rr-day');
+    if(p.rrPattern==='month-day')html+=pinput('Day of month (1–31)','p-rrMonthDay',p.rrMonthDay,'number');
+    html+=pbtn('refresh','Preview recurrence')+proposalCard('Candidate RRULE',`<code class="proposal-rule">${preview.dates.length?'DTSTART;VALUE=DATE:'+preview.dates[0].replaceAll('-','')+'<br>RRULE:':''}${esc(preview.rule)}</code><p class="proposal-sub">Start is the first matching occurrence on or after the earliest date. Invalid monthly dates are skipped. This is a restricted recurrence generator, not a general RRULE parser.</p>`)+proposalCard('Next '+preview.dates.length+' occurrence dates',`<ul class="proposal-list">${preview.dates.map(d=>'<li>'+dateTitle(d)+' · '+d+'</li>').join('')}</ul>`);
+  }else if(id==='P05'){
+    const metric=statsForSchedule();
+    html=proposalHeader('Edit schedule','Read · before and after a schedule edit');
+    html+=proposalCard('Original schedule',`<p>${weekdayList(p.days)}</p>`)+proposalCard('New schedule',dayPicker(p.newDays,'new-day')+pbtn('change-schedule',p.changedSchedule?'Apply changed schedule':'Apply schedule from today'));
+    html+=weekCalendar(false,false)+`<div class="proposal-metrics">${pstatus('Completed due dates',metric.finished+'/'+metric.elapsed)}${pstatus('Rate',metric.rate===null?'—':metric.rate+'%')}${pstatus('Excused',p.excused.size)}</div>`;
+    html+=pbtn('excuse-missed',p.excused.size?'Remove excuse':'Excuse a past missed occurrence','proposal-button secondary')+'<p class="proposal-sub">Excused dates are excluded from the candidate rate. No log is fabricated.</p>';
+  }else if(id==='P06'||id==='P07'||id==='P08'){
+    const comeback=id==='P08',award=id==='P07';
+    const corrected=p.dates.has(dateShift(p.clock,-1));
+    const base=award?(proposalVariant==='cumulative'?9:6):comeback?(corrected?4:0):4;
+    const value=base+(p.done?1:0),target=award?(proposalVariant==='cumulative'?10:7):null;
+    const title=award?'Milestone progress':comeback?'Back to your routine':'Today';
+    html=proposalHeader(title,'Friday · Read');
+    if(comeback)html+=proposalCard('Recent activity','<p>Mon ✓ · Tue ✓ · Wed ✓ · Thu '+(corrected?'✓':'missed')+' · Fri '+(p.done?'✓':'due')+'</p>');
+    html+=`<div class="proposal-check-in"><div><strong>Read</strong><small>${award?(p.done?'Milestone reached':'One check-off from a milestone'):comeback?'Today is a new opportunity':'10 pages after breakfast'}</small><small>${comeback||award&&proposalVariant==='streak'?'Current streak: '+value:'Recorded check-offs: '+value}</small></div>${pbtn('completion',p.done?'✓':'○','proposal-check '+(p.done?'done':''),`aria-label="${p.done?'Undo Read':'Complete Read'}" aria-pressed="${p.done}"`)}</div>`;
+    if(award){
+      html+=proposalCard('Next achievement',`<p>${proposalVariant==='cumulative'?'10 total check-offs':'7 successive daily completions'}</p><progress value="${value}" max="${target}"></progress><p>${value} / ${target}</p>`)+pbtn('shelf',p.awardShelf?'Hide achievements':'View achievements','secondary');
+      if(p.awardShelf)html+=proposalCard('Achievements',`<div class="award-badge ${p.done?'earned':''}"><span>${p.done?'★':'☆'}</span><div><strong>${p.done?'Milestone eligible':'Milestone pending'}</strong><small>${p.shown?'Celebration already shown':'Not yet celebrated'}</small></div></div>`);
+    }
+    if(p.feedback){
+      const quiet=proposalVariant==='quiet'||(comeback&&proposalVariant==='strict');
+      const message=comeback?(proposalVariant==='comeback'?'Welcome back. Every return counts.':'Logged. Current streak: '+value+'.'):award?'Milestone reached!':'You made time for yourself.';
+      html+=`<div class="proposal-feedback ${quiet?'quiet':'celebration'} ${p.reduceMotion?'motionless':''}" role="status">${!quiet&&!p.reduceMotion?'<span class="celebration-motion" aria-hidden="true">✦</span>':''}<strong>${quiet?'Logged ✓':message}</strong><small>${quiet?'Completion saved.':'Completion saved. No extra check-off was created.'}</small></div>`;
+    }else if(p.done)html+='<p class="proposal-sub">Logged ✓</p>';
+    if(comeback&&proposalVariant==='comeback'&&p.done)html+=proposalCard('Your effort remains','<p>3 prior logged days + today. '+(corrected?'Yesterday was corrected from a miss to a completion.':'Yesterday remains recorded as a miss.')+'</p>');
+    if(comeback)html+=pbtn('backfill',corrected?'Undo yesterday correction':'Correct yesterday if completed','secondary');
+  }else if(id==='P09'){
+    html=proposalHeader('Habit details','Read · 24 recorded completions');
+    html+=proposalCard('Read',`<div class="proposal-metrics">${pstatus('Status',p.status==='acquired'?'Acquired':p.status==='paused'?'Paused':'Active')}${pstatus('Reminder',p.reminder?'09:00':'Off')}${pstatus('History','24 completions')}</div>`);
+    if(p.status==='active')html+=pbtn('end-tracking',proposalVariant==='graduate'?'Mark as acquired':'Pause tracking');
+    else html+=pbtn('reactivate','Return to active')+pbtn('history',p.statusView?'Hide history':'View preserved history','secondary');
+    if(p.statusView)html+=proposalCard(p.status==='acquired'?'Acquired habit history':'Paused habit history','<p>24 recorded completions · last streak 8 · 80% at status change (illustrative snapshot)</p>');
+    if(p.modal==='end')html+=proposalCard('Confirm tracking change',`<p>${proposalVariant==='graduate'?'Mark this habit as acquired?':'Pause this habit?'} It leaves the active list and reminders stop. History stays available.</p><div class="proposal-actions">${pbtn('cancel-end','Cancel','secondary')}${pbtn('confirm-end',proposalVariant==='graduate'?'Mark acquired':'Pause')}</div>`);
+  }else if(id==='P10'||id==='P11'){
+    html=proposalHeader('Reminder settings','Read · local-time reminder');
+    html+=proposalCard('Reminder',`<div class="proposal-switch-row"><span>${p.reminder?'Enabled':'Disabled'}</span>${pbtn('reminder-toggle','<span></span>','switch '+(p.reminder?'on':''),`role="switch" aria-label="Reminder enabled" aria-checked="${p.reminder}"`)}</div>`+pinput('Reminder time','p-reminderTime',p.reminderTime,'time'));
+    if(id==='P10'){
+      html+=proposalCard('Habit due days',dayPicker(p.days,'day'));
+      if(proposalVariant==='independent')html+=proposalCard('Reminder days',dayPicker(p.reminderDays,'reminder-day'));
+      else html+='<p class="proposal-sub">Notifications follow scheduled habit days.</p>';
+      html+=pbtn('refresh','Update preview')+pbtn('toggle-today',p.done?'Undo today':'Mark today completed','secondary');
+      const upcoming=notificationDates().slice(0,7);
+      html+=proposalCard('Next intended reminders',upcoming.length?`<ul class="proposal-list">${upcoming.map(d=>'<li>'+dateTitle(d)+' · '+esc(p.reminderTime)+'</li>').join('')}</ul>`:'<p>No pending reminder intent.</p>');
+      html+='<p class="proposal-sub">Illustrates intent, before OS permission, delivery, clock time, time-zone and capacity checks.</p>';
+    }else{
+      if(proposalVariant==='custom')html+=ptextarea('Custom reminder text (optional)','p-custom',p.custom);
+      html+=`<div class="proposal-switch-row"><span>Hide content in preview</span>${pbtn('privacy','<span></span>','switch '+(p.private?'on':''),`role="switch" aria-label="Hide content" aria-checked="${p.private}"`)}</div>`+pbtn('refresh','Save and preview')+notificationPreview();
+    }
+  }else if(id==='P12'){
+    const due=p.layoutHabits.filter(h=>h.status==='due').length;
+    html=proposalHeader('Today','Friday, 11 September');
+    html+=proposalCard('Today’s plan',`<div class="proposal-metrics">${pstatus('Due remaining',due)}${pstatus('Completed',p.layoutHabits.filter(h=>h.status==='done').length)}</div>`);
+    if(proposalVariant==='sections'){
+      for(const [status,label] of [['due','To do'],['done','Completed'],['rest','Rest days']]){
+        const rows=p.layoutHabits.filter(h=>h.status===status);
+        html+=`<h3 class="layout-section">${label}</h3>${rows.length?rows.map(renderProposalMapCard).join(''):'<p class="proposal-sub">No habits</p>'}`;
+      }
+    }else html+=`<div class="layout-${proposalVariant}">${p.layoutHabits.map(renderProposalMapCard).join('')}</div>`;
+  }else if(id==='P13'){
+    html=proposalHeader('Read · progress','Scheduled week with activity states');
+    const metric=statsForSchedule();
+    html+=`<div class="proposal-metrics">${pstatus('Due completed',metric.finished+'/'+metric.elapsed)}${pstatus('Rate',metric.rate===null?'—':metric.rate+'%')}</div>`;
+    if(proposalVariant==='heatmap')html+=weekCalendar(false,false)+`<div class="proposal-legend">${['done','missed','rest','excused','due','future'].map(s=>'<span><i class="state-'+s+'"></i>'+s+'</span>').join('')}</div>`;
+    else html+=`<ul class="proposal-list">${proposalDates.map(d=>'<li>'+dateTitle(d)+' · '+dayState(d)+'</li>').join('')}</ul>`;
+    html+=pbtn('toggle-today',p.dates.has(p.clock)?'Undo today':'Complete today')+pbtn('correct-past',p.dates.has(proposalDates[2])?'Remove Wednesday correction':'Correct Wednesday record','secondary');
+  }
+  device.classList.remove('dark');
+  device.innerHTML=html+'</div>';
+  if(device.querySelector('.appbody'))device.querySelector('.appbody').scrollTop=before;
+  document.getElementById('foot').textContent='Proposed Zarya behavior · reviewer fixture · isolated in-memory simulation. Reset restores the selected alternative.';
+  updateProposalState();
+}
+function updateProposalState(){
+  const p=proposalState;
+  const target=document.getElementById('state');
+  if(!target)return;
+  let state=[['Scenario',selected.id],['Variant',selected.variants.find(([id])=>id===proposalVariant)[1]],['Latest action',p.change],['Fixture date',p.clock]];
+  if(['P02','P03','P05','P13'].includes(selected.id)){const s=statsForSchedule();state.push(['Completion dates',[...p.dates].sort().join(', ')||'None']);if(selected.id==='P03'&&proposalVariant==='quota'){const done=[...p.dates].filter(d=>proposalDates.includes(d)).length;state.push(['Week progress',done+'/'+p.target],['Week status',p.clock>proposalDates.at(-1)?(done>=p.target?'Met · closed':'Missed · closed'):'Open'])}else state.push(['Scheduled dates elapsed',s.elapsed],['Completed scheduled dates',s.finished],['Due-day streak',s.streak],['Excused dates',[...p.excused].join(', ')||'None'])}
+  if(selected.id==='P04'){const s=schedulePreview();state.push(['Rule',s.rule],['Dates',s.dates.join(', ')])}
+  if(['P06','P07','P08'].includes(selected.id)){state.push(['Today',p.done?'Completed':'Open'],['Feedback events',p.showCount]);if(selected.id==='P07')state.push(['Milestone eligibility',p.eligible?'Eligible':'Pending'],['Celebration already shown',p.shown?'Yes':'No']);if(selected.id==='P08')state.push(['Past completion dates',[...p.dates].join(', ')])}
+  if(selected.id==='P09')state.push(['Status',p.status],['Reminder',p.reminder?'On':'Off'],['History','24 retained completions']);
+  if(['P10','P11'].includes(selected.id))state.push(['Reminder',p.reminder?'On':'Off'],['Time',p.reminderTime],['Candidate next days',notificationDates().join(', ')||'None']);
+  if(selected.id==='P12')state.push(['Habits',p.layoutHabits.map(h=>h.name+': '+h.status).join(' · ')]);
+  if(selected.id==='P01')state.push(['Description',proposalVariant==='free'?p.description:[p.why,p.when,p.where].join(' · ')]);
+  target.innerHTML=`<table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody>${state.map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')}</tbody></table>`;
+}
+function variantURL(s,v){return '?scenario='+s.id+'&variant='+encodeURIComponent(v)}
+function renderProposedDetails(){
+  const i=stories.indexOf(selected);
+  details.innerHTML=`<div class="eyebrow">${selected.id} · ${columns[selected.column][0]}</div><h2>${selected.title}</h2><span class="chip hypothesis-chip">Proposed · Unverified solution</span><p>${selected.summary}</p>${selected.id==='P07'?'<h3>Approved direction · Interactive collection</h3><p>Try Today, habit details, evolving badges, milestone celebrations and corrected history in the full-size concept.</p><p><a href="habbits-achievements.html">Open achievement collection prototype ↗</a></p>':''}<h3>Compare prototype alternatives</h3><div class="proposal-variants">${selected.variants.map(([id,label])=>`<a href="${variantURL(selected,id)}" class="${proposalVariant===id?'chosen':''}" ${proposalVariant===id?'aria-current="true"':''}>${esc(label)}</a>`).join('')}</div><p class="fixture-label">Each alternative starts from the same fixture; changing variant resets changes.</p><h3>Try it</h3><ol>${selected.steps.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><h3>Evidence and hypothesis</h3><ul>${selected.claims.map(([status,claim,keys])=>`<li><strong>${esc(status)}:</strong> ${esc(claim)}<div class="source">${keys.map(k=>`<a href="${evidenceLinks[k][1]}" target="_blank" rel="noopener">${esc(evidenceLinks[k][0])} ↗</a>`).join('')}</div></li>`).join('')}</ul><div class="source"><a href="${proposalReports[selected.report]}" target="_blank" rel="noopener">Full research report ↗</a></div><h3>Open questions</h3><ul>${selected.questions.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><h3>Validation experiment</h3><p>${esc(selected.experiment)}</p>${selected.id==='P03'?'<h3>Reviewer clock</h3><div class="quick"><button data-proposal-review="advance-week:2">Advance to Sunday</button><button data-proposal-review="advance-week:3">Close week (Monday)</button></div><p class="fixture-label">Advance the fixture calendar to explore the weekly deadline. Reopening or switching variants resets the clock.</p>':''}<div class="state"><details open><summary>Prototype state</summary><div id="state"></div></details></div><div class="navlinks">${i>0?`<a href="?scenario=${stories[i-1].id}">← ${stories[i-1].title}</a>`:'<span></span>'}${i<stories.length-1?`<a href="?scenario=${stories[i+1].id}">${stories[i+1].title} →</a>`:''}</div>`;
+}
+function proposalAction(raw){
+  const p=proposalState,[cmd,arg]=raw.split(':');
+  const message=x=>{p.change=x;renderProposedDevice()};
+  if(cmd==='advance-week'){p.clock=dateShift(today,Number(arg));message('Reviewer advanced fixture to '+p.clock+'.');return}
+  const toggle=(array,value)=>array.includes(value)?array.filter(x=>x!==value):[...array,value].sort((a,b)=>a-b);
+  if(cmd==='refresh'){readPInputs();message('Preview updated.');return}
+  if(cmd==='edit-context'){p.editing=true;renderProposedDevice();return}
+  if(cmd==='cancel-context'){p.editing=false;message('Cancelled edits.');return}
+  if(cmd==='save-context'){readPInputs();p.editing=false;message('Habit context saved in fixture.');return}
+  if(cmd==='day'||cmd==='rr-day'||cmd==='new-day'||cmd==='reminder-day'){
+    readPInputs();
+    const key=({day:'days','rr-day':'rrDays','new-day':'newDays','reminder-day':'reminderDays'})[cmd];
+    p[key]=toggle(p[key],Number(arg));message('Updated selected days.');return;
+  }
+  if(cmd==='date'||cmd==='toggle-today'){
+    const d=cmd==='date'?arg:p.clock;
+    if(selected.id==='P10'){p.done=!p.done;message(p.done?'Completed today; today’s reminder suppressed.':'Completion undone.');return}
+    if(d>p.clock)return;
+    if(p.dates.has(d)){p.dates.delete(d);message('Removed completion for '+d+'.')}else{p.dates.add(d);p.excused.delete(d);message('Recorded completion for '+d+'.')}return;
+  }
+  if(cmd==='change-schedule'){p.changedSchedule=true;message('Candidate schedule change applied.');return}
+  if(cmd==='excuse-missed'){
+    if(p.excused.size){p.excused.clear();message('Excuse removed.');return}
+    const missed=proposalDates.find(d=>d<p.clock&&scheduled(d)&&!p.dates.has(d));
+    if(missed){p.excused.add(missed);message('Excused '+missed+'.')}else message('No missed scheduled occurrence to excuse.');return;
+  }
+  if(cmd==='completion'){
+    p.done=!p.done;p.feedback=false;
+    if(p.done){
+      if(selected.id==='P07'){p.eligible=true;if(!p.shown){p.shown=true;p.showCount++;p.feedback=true}}
+      else if(selected.id==='P08'){p.feedback=true;if(!p.shown){p.shown=true;p.showCount++}}
+      else {p.feedback=true;if(!p.shown){p.shown=true;p.showCount++}else if(proposalVariant!=='quiet')p.feedback=false}
+    }else p.eligible=false;
+    message(p.done?'Recorded one completion.':'Removed today’s completion.');return;
+  }
+  if(cmd==='shelf'){p.awardShelf=!p.awardShelf;p.feedback=false;renderProposedDevice();return}
+  if(cmd==='backfill'||cmd==='correct-past'){
+    const d=cmd==='backfill'?dateShift(p.clock,-1):proposalDates[2];
+    if(p.dates.has(d))p.dates.delete(d);else{p.dates.add(d);p.excused.delete(d)}
+    p.feedback=false;message('Corrected historic record for '+d+'.');return;
+  }
+  if(cmd==='end-tracking'){p.modal='end';renderProposedDevice();return}
+  if(cmd==='cancel-end'){p.modal=null;message('Cancelled status change.');return}
+  if(cmd==='confirm-end'){p.status=proposalVariant==='graduate'?'acquired':'paused';p.originalReminder=p.reminder;p.reminder=false;p.modal=null;p.statusView=true;message('Tracking ended; history retained and reminders stopped.');return}
+  if(cmd==='reactivate'){p.status='active';p.reminder=p.originalReminder;p.statusView=false;message('Returned to active tracking; reminder restored in this candidate.');return}
+  if(cmd==='history'){p.statusView=!p.statusView;renderProposedDevice();return}
+  if(cmd==='reminder-toggle'){readPInputs();p.reminder=!p.reminder;message('Reminder setting changed.');return}
+  if(cmd==='privacy'){readPInputs();p.private=!p.private;message('Preview visibility changed.');return}
+  if(cmd==='layout-toggle'){
+    const h=p.layoutHabits.find(h=>h.name===arg);
+    if(h&&h.status!=='rest'){h.status=h.status==='done'?'due':'done';message(h.name+' is '+h.status+'.')}return;
+  }
+}
+function selectProposalRoute(id,requested,replace=false){
+  const s=proposedStories.find(s=>s.id===id);if(!s)return false;
+  selected=s;if(scopeFilter==='existing')scopeFilter='all';startProposal(s,requested);
+  const url=new URL(location.href);url.searchParams.set('scenario',s.id);url.searchParams.set('variant',proposalVariant);
+  if(replace)history.replaceState(null,'',url);else if(location.search!==url.search)history.pushState(null,'',url);
+  renderMap();renderProposedDetails();renderProposedDevice();return true;
+}
+
+device.addEventListener('click',e=>{const proposed=e.target.closest('[data-proposal-action]');if(proposed&&!proposed.disabled){e.preventDefault();proposalAction(proposed.dataset.proposalAction);return}const target=e.target.closest('[data-action]');if(!target||target.disabled)return;e.preventDefault();invoke(target.dataset.action)});
+device.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='habit-name'){e.preventDefault();invoke('save-form')}else if((e.key==='Enter'||e.key===' ')&&e.target.matches('.habit')){e.preventDefault();invoke(e.target.dataset.action)}});
+device.addEventListener('change',async e=>{if(selected.proposed){if(e.target.id==='p-rrPattern'){readPInputs();proposalState.rrPattern=e.target.value;renderProposedDevice()}return}if(e.target.id==='import-file'&&e.target.files[0]){try{prepareImport(await e.target.files[0].text())}catch{state.modal=null;state.toast="Couldn't read that file.";renderDevice()}}});
+let dragging=null;
+device.addEventListener('dragstart',e=>{const card=e.target.closest('[data-id]');if(card){dragging=Number(card.dataset.id);e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',card.dataset.id)}});
+device.addEventListener('dragover',e=>{if(e.target.closest('[data-id]'))e.preventDefault()});
+device.addEventListener('drop',e=>{const card=e.target.closest('[data-id]');if(card&&dragging!==null){e.preventDefault();const position=ordered().findIndex(h=>h.id===Number(card.dataset.id));reorder(dragging,position);dragging=null}});
+device.addEventListener('dragend',()=>dragging=null);
+details.addEventListener('click',e=>{const proposalReview=e.target.closest('[data-proposal-review]');if(proposalReview){proposalAction(proposalReview.dataset.proposalReview);return}const file=e.target.closest('[data-review-input]');if(file){invoke(file.dataset.reviewInput);return}const move=e.target.closest('[data-review-move]');if(move){invoke('move:'+move.dataset.reviewMove);return}const button=e.target.closest('[data-sim]');if(!button)return;if(button.dataset.sim==='permission'){state.permission=!state.permission;mutate('Simulated notification permission: '+(state.permission?'granted':'denied')+'.')}else{state.habits=Array.from({length:65},(_,i)=>makeHabit(i+1,'Habit '+(i+1),palette[i%10],[],'09:00'));mutate('Loaded 65 reminder-enabled habits.')}});
+document.addEventListener('click',e=>{const link=e.target.closest('a[href^="?scenario="]');if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const params=new URL(link.href).searchParams;selectStory(params.get('scenario'),false,params.get('variant'));document.getElementById('workspace').scrollIntoView({block:'start',behavior:'smooth'})});
+document.getElementById('reset').addEventListener('click',()=>selectStory(selected.id,true,selected.proposed?proposalVariant:null));
+document.querySelector('.map-filter').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;scopeFilter=b.dataset.filter;if(scopeFilter==='proposed'&&!selected.proposed)selectStory(proposedStories[0].id);else if(scopeFilter==='existing'&&selected.proposed)selectStory(stories[0].id);else renderMap()});
+window.addEventListener('popstate',()=>{const p=new URLSearchParams(location.search);scopeFilter='all';selectStory(p.get('scenario'),true,p.get('variant'))});
+const initialRoute=new URLSearchParams(location.search);if(proposedStories.some(x=>x.id===initialRoute.get('scenario')))scopeFilter='proposed';
+selectStory(initialRoute.get('scenario'),true,initialRoute.get('variant'));
+</script>
+</body>
+</html>
