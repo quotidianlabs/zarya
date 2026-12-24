@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zarya — Achievements concept</title>
+<style>
+:root{color-scheme:light;--ink:#24362d;--muted:#65766c;--paper:#fffdf8;--line:#e4e6db;--green:#265f49;--bg:#f4f3eb;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}button,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #477f64;outline-offset:3px}a{color:var(--green)}button{border:0;background:none}header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid var(--line);background:var(--paper);gap:16px}.brand{font-family:Georgia,serif;font-size:26px;font-weight:bold;letter-spacing:-.06em}.review{font-size:12px;color:var(--muted);display:flex;gap:14px;align-items:center;flex-wrap:wrap}.review button{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:white}.shell{max-width:1120px;margin:auto;display:grid;grid-template-columns:196px minmax(0,1fr);gap:55px;padding:48px 28px 90px}.side{display:flex;flex-direction:column;gap:8px}.side button{text-align:left;padding:13px 15px;border-radius:12px;font-weight:650;color:var(--muted)}.side button.active{background:#e2ebdf;color:var(--green)}.side small{margin:30px 15px 3px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:700}.side .habit-nav{font-weight:500}.eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(35px,5vw,55px);line-height:1.04;letter-spacing:-.045em;margin:8px 0 12px}h2{font-size:20px;letter-spacing:-.035em;margin:26px 0 12px}h3{margin:0;font-size:15px}p{line-height:1.5;margin:0;color:var(--muted)}.sub{font-size:15px}.hero{background:#e2ebdf;border:1px solid #d5e0d1;border-radius:20px;padding:24px;margin:26px 0;display:flex;align-items:center;gap:22px}.hero h2{margin:4px 0 6px;font-size:25px}.hero .badge{width:85px;height:85px;flex-shrink:0}.hero .content{flex:1;min-width:0}.hero p{font-size:13px}.row{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;margin:9px 0}.habit-icon{background:var(--tone);height:44px;width:44px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex-shrink:0;color:#305044}.habit-info{flex:1;min-width:0;text-align:left;padding:0}.habit-info p{font-size:12px;margin-top:3px}.check{height:42px;width:42px;flex-shrink:0;border:1.5px solid #aebcb1;border-radius:50%;font-size:19px;color:var(--green)}.check.done{background:var(--green);color:white;border-color:var(--green);animation:check .27s ease-out}.quiet .check.done{animation:none}@keyframes check{50%{transform:scale(1.13)}}.progress{height:5px;border-radius:9px;background:#d5ded2;overflow:hidden;margin:12px 0 6px}.progress span{display:block;height:100%;border-radius:9px;background:#54886b}.progress-label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}.section-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px}.section-top h2{margin:0 0 12px}.section-top button,.text-button{color:var(--green);font-weight:650;font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.award{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 13px 14px;text-align:left;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}.award:hover{border-color:#9bb39d}.award h3{margin-top:5px;text-align:center}.award .caption{color:var(--muted);font-size:11px;text-align:center}.award .progress{width:100%;margin-top:7px}.award .progress-label{width:100%;font-size:10px}.badge{width:78px;height:78px;display:grid;place-items:center;position:relative;isolation:isolate;border-radius:50%;--metal:#a7afa8;--light:#eff0e9;--dark:#6d766b;background:linear-gradient(145deg,var(--light),var(--metal));border:2px solid var(--dark);box-shadow:inset 0 0 0 5px #ffffff50,0 4px 9px #344c3214;color:var(--dark)}.badge:before{content:'';position:absolute;inset:10%;border:1px solid var(--dark);border-radius:50%;opacity:.45}.badge .symbol{font-family:Georgia,serif;font-size:36px;font-weight:bold;line-height:1;text-shadow:0 1px #fff8}.badge .tierdots{position:absolute;bottom:9px;display:flex;gap:3px}.tierdots i{height:4px;width:4px;background:currentColor;border-radius:50%}.badge.t1{--metal:#c99165;--light:#f8e4c8;--dark:#92552e}.badge.t2{--metal:#aebdc3;--light:#f0f7f5;--dark:#536f79}.badge.t3{--metal:#d9b552;--light:#fff1b2;--dark:#927023}.badge.t4{--metal:#9cbcac;--light:#e6f4cf;--dark:#376e59}.badge.t4:before{border-style:double;border-width:3px}.badge.locked{opacity:.52;border-style:dashed;box-shadow:none}.metric-line{display:flex;gap:10px;margin:20px 0}.metric{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px}.metric b{font-size:24px;display:block}.metric span{color:var(--muted);font-size:11px}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0 8px}.tabs button{border:1px solid var(--line);background:var(--paper);border-radius:100px;padding:9px 14px;font-size:12px;font-weight:650}.tabs button.active{background:var(--green);color:white;border-color:var(--green)}.note{font-size:12px;margin:20px 0;color:var(--muted)}.primary{background:var(--green);color:white;font-weight:650;padding:12px 18px;border-radius:10px}.secondary{border:1px solid #bac8bb;padding:10px 15px;border-radius:10px;font-weight:650}.toast{position:fixed;bottom:24px;right:24px;width:min(380px,calc(100% - 48px));background:#253e32;color:#fff;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center;box-shadow:0 9px 35px #26352a40;z-index:5;animation:arrive .45s cubic-bezier(.15,.8,.25,1)}.toast .badge{width:58px;height:58px;flex-shrink:0}.toast .symbol{font-size:26px}.toast .tierdots{bottom:6px}.toast p{color:#e0e9df;font-size:12px}.toast button{color:white;align-self:start;margin-left:auto;font-size:19px}.toast .celebrate-title{font-weight:750;margin:3px 0}.toast small{color:#e4d7a4;font-size:10px;letter-spacing:.08em;text-transform:uppercase}@keyframes arrive{from{transform:translateY(25px) scale(.94);opacity:0}to{transform:none;opacity:1}}.quiet .toast{animation:none}.dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:25px;color:var(--ink);box-shadow:0 15px 70px #26352a30}.dialog::backdrop{background:#20332a75}.dialog .badge{width:110px;height:110px;margin:12px auto}.dialog .symbol{font-size:49px}.dialog h2{text-align:center;margin:15px 0 8px}.dialog p{text-align:center;font-size:14px}.dialog .close{float:right;font-size:20px}.tiers{display:flex;justify-content:space-between;margin:16px 0;gap:7px}.tiers div{text-align:center;font-size:10px;color:var(--muted);flex:1}.tiers .badge{width:42px;height:42px;margin:0 auto 5px}.tiers .symbol{font-size:20px}.tiers .tierdots{bottom:4px}.tiers .tierdots i{width:3px;height:3px}.settings{display:flex;justify-content:space-between;padding:15px 0;border-top:1px solid var(--line);font-size:13px;gap:8px}.settings select{font:inherit;border:1px solid #bac8bb;border-radius:8px;background:var(--paper);padding:5px}.motion-hint{font-size:11px}.footer{margin-top:36px;font-size:11px;color:var(--muted)}@media(max-width:700px){header{padding:14px 18px}.shell{grid-template-columns:1fr;padding:22px 16px 90px;gap:20px}.side{flex-direction:row;position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0;gap:6px}.side button{flex:1;text-align:center;padding:10px 5px;font-size:13px}.side small,.side .habit-nav{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero{padding:17px;gap:14px}.hero .badge{width:65px;height:65px}.hero h2{font-size:21px}.award{padding:14px 9px}.review{justify-content:flex-end;gap:6px}.review a{font-size:11px}.review button{font-size:11px}.toast{bottom:16px;right:16px;width:calc(100% - 32px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">zarya.</div><div class="review"><a href="habbits-story-map.html?scenario=P07">Back to story map</a><span>Prototype · daily habits</span><button id="advance">Next day</button><button id="reset">Reset</button></div></header>
+<div class="shell"><nav class="side" id="nav" aria-label="App navigation"></nav><main id="main"></main></div>
+<div id="feedback" aria-live="polite"></div><dialog class="dialog" id="detail"></dialog>
+<script>
+const days=(n)=>Array.from({length:n},(_,i)=>i);
+const seed=()=>[
+ {id:'read',name:'Read',icon:'▤',tone:'#e5ecd9',hint:'10 pages after breakfast',dates:[...days(18).map(i=>i-26),...days(6).map(i=>i-6)],acquired:false},
+ {id:'walk',name:'Morning walk',icon:'☀',tone:'#f6e8cb',hint:'20 minutes outside',dates:[...days(43).map(i=>i-52),...days(6).map(i=>i-6)],acquired:false},
+ {id:'stretch',name:'Stretch',icon:'✳',tone:'#e9e1ef',hint:'Five minutes before bed',dates:[...days(25).map(i=>i-29)],acquired:false}
+];
+const families={
+ start:{name:'First step',symbol:'✧',tiers:[1],description:'Record the first completion.'},
+ dedication:{name:'Dedication',symbol:'❋',tiers:[10,25,50,100],description:'Count distinct recorded completions.'},
+ consistency:{name:'Consistency',symbol:'≋',tiers:[7,30,100],description:'Complete consecutive scheduled opportunities.'},
+ best:{name:'Personal best',symbol:'↗',tiers:[1],description:'Exceed a previous completed streak of at least two days.'},
+ resilience:{name:'Welcome back',symbol:'↻',tiers:[1],description:'Return after at least one missed scheduled opportunity.'},
+ graduation:{name:'Graduated',symbol:'✿',tiers:[1],description:'Mark a habit as acquired.'}
+};
+const tierNames=['Pending','Bronze','Silver','Gold','Platinum'];
+let habits,day,screen,scope,shown,mode,toastTimer;
+const main=document.getElementById('main'),nav=document.getElementById('nav'),detail=document.getElementById('detail'),feedback=document.getElementById('feedback');
+function streakStats(dates){
+ const sorted=[...new Set(dates)].sort((a,b)=>a-b);let run=0,best=0,previousBest=0,previous=null,record=false,recovered=false;
+ for(const d of sorted){if(previous!==null&&d===previous+1){run++;}else{if(previous!==null){recovered=true;previousBest=Math.max(previousBest,run);}run=1;}
+ if(previousBest>=2&&run>previousBest)record=true;
+ best=Math.max(best,run);previous=d;}
+ return {best,record,recovered,current:previous===day||previous===day-1?run:0};
+}
+function achievement(owner,family,value,tiers=families[family].tiers){
+ const tier=tiers.filter(t=>value>=t).length;
+ return {...families[family],key:owner+':'+family,owner,family,value,tiers,tier,next:tiers[tier]??null,special:['best','resilience'].includes(family)};
+}
+function awardsFor(id){
+ if(id==='global'){
+  const total=habits.reduce((n,h)=>n+h.dates.length,0),acquired=habits.filter(h=>h.acquired).length;
+  return [achievement(id,'start',total>0?1:0),achievement(id,'dedication',total,[100,500,1000]),achievement(id,'graduation',acquired,[1,3,5])];
+ }
+ const h=habits.find(h=>h.id===id),s=streakStats(h.dates);
+ return [achievement(id,'start',h.dates.length),achievement(id,'dedication',h.dates.length),achievement(id,'consistency',s.best),achievement(id,'best',Number(s.record)),achievement(id,'resilience',Number(s.recovered)),achievement(id,'graduation',Number(h.acquired))];
+}
+const allAwards=()=>['global',...habits.map(h=>h.id)].flatMap(awardsFor);
+const awardKey=(a,t)=>a.key+':'+t;
+function badge(a,t=a.tier){return '<div class="badge t'+t+(t?'':' locked')+'" aria-hidden="true"><span class="symbol">'+a.symbol+'</span><span class="tierdots">'+Array.from({length:t},()=>'<i></i>').join('')+'</span></div>'}
+function tierLabel(a){return a.tier?(a.tiers.length===1?'Earned':tierNames[a.tier]):'Not yet earned'}
+function progress(a){const max=a.next??a.tiers.at(-1),value=Math.min(a.value,max);return '<div class="progress" aria-hidden="true"><span style="width:'+100*value/max+'%"></span></div><div class="progress-label"><span>'+value+' / '+max+'</span><span>'+(a.next?'Next tier':'Complete')+'</span></div>'}
+function card(a){return '<button class="award" data-award="'+a.key+'" aria-label="'+a.name+', '+tierLabel(a)+'">'+badge(a)+'<h3>'+a.name+'</h3><span class="caption">'+tierLabel(a)+'</span>'+ (a.tiers.length>1?progress(a):'')+'</button>'}
+function grid(list){return '<div class="grid">'+list.filter(a=>!a.special||a.tier).map(card).join('')+'</div>'}
+function setScreen(s){screen=s;render();window.scrollTo(0,0)}
+function reset(){habits=seed();day=0;screen='today';scope='all';mode='expressive';shown=new Set(allAwards().flatMap(a=>a.tiers.slice(0,a.tier).map((_,i)=>awardKey(a,i+1))));clearToast();if(detail.open)detail.close();render()}
+function clearToast(){clearTimeout(toastTimer);feedback.replaceChildren()}
+function celebrate(before){const previous=new Map(before.map(a=>[a.key,a.tier]));const earned=allAwards().filter(a=>a.tier>(previous.get(a.key)||0)&&!shown.has(awardKey(a,a.tier)));if(!earned.length)return;
+ for(const a of earned)for(let t=1;t<=a.tier;t++)shown.add(awardKey(a,t));
+ const a=earned[0],owner=a.owner==='global'?'Your journey':habits.find(h=>h.id===a.owner).name;
+ clearToast();feedback.innerHTML='<div class="toast" role="status">'+badge(a)+'<div><small>Achievement unlocked</small><div class="celebrate-title">'+a.name+(a.tiers.length>1?' · '+tierLabel(a):'')+'</div><p>'+owner+(earned.length>1?' · +'+(earned.length-1)+' more achievement'+(earned.length>2?'s':''):'')+'</p><button class="text-button" style="color:#e2e9be;padding:4px 0;align-self:auto" data-screen="collection">View collection</button></div><button aria-label="Dismiss celebration" data-dismiss>×</button></div>';
+ toastTimer=setTimeout(clearToast,9000);
+}
+function toggle(id){const h=habits.find(h=>h.id===id);if(h.acquired)return;const before=allAwards();if(h.dates.includes(day)){h.dates=h.dates.filter(x=>x!==day);clearToast()}else{h.dates.push(day);celebrate(before)}render()}
+function habitRow(h){const done=h.dates.includes(day);return '<div class="row"><span class="habit-icon" style="--tone:'+h.tone+'">'+h.icon+'</span><button class="habit-info" data-screen="'+h.id+'"><h3>'+h.name+'</h3><p>'+h.hint+' · '+h.dates.length+' check-ins</p></button><button class="check '+(done?'done':'')+'" data-toggle="'+h.id+'" aria-label="'+(done?'Undo ':'Complete ')+h.name+'" aria-pressed="'+done+'">'+(done?'✓':'')+'</button></div>'}
+function header(title,sub){return '<div class="eyebrow">'+sub+'</div><h1>'+title+'</h1>'}
+function nextMilestone(){const a=awardsFor('read').find(a=>a.family==='dedication');return '<section class="hero">'+badge(a,Math.min(a.tier+1,a.tiers.length))+'<div class="content"><div class="eyebrow">Next milestone · Read</div><h2>'+ (a.next?'Every page adds up.':'Look how far you’ve come.')+'</h2><p>'+ (a.next?(a.next-a.value)+' more check-in'+(a.next-a.value===1?'':'s')+' to '+tierNames[a.tier+1]+' Dedication.':'All Dedication tiers earned.')+'</p>'+progress(a)+'</div></section>'}
+function render(){
+ document.body.classList.toggle('quiet',mode==='quiet');nav.innerHTML='<button data-screen="today" class="'+(screen==='today'?'active':'')+'">Today</button><button data-screen="collection" class="'+(screen==='collection'?'active':'')+'">Achievements</button><small>Your habits</small>'+habits.map(h=>'<button class="habit-nav '+(screen===h.id?'active':'')+'" data-screen="'+h.id+'">'+h.icon+' &nbsp;'+h.name+'</button>').join('');
+ if(screen==='today'){
+  const active=habits.filter(h=>!h.acquired),done=active.filter(h=>h.dates.includes(day)).length;
+  const date=new Date(Date.UTC(2026,8,11+day)).toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});
+  main.innerHTML=header('Make today count.',date)+'<p class="sub">'+done+' of '+active.length+' habits completed today</p>'+nextMilestone()+'<div class="section-top"><h2>Your habits</h2><button data-screen="collection">All achievements →</button></div>'+active.map(habitRow).join('')+'<h2>Feedback</h2><label class="settings">Celebration style <select id="mode"><option value="expressive">Expressive</option><option value="quiet">Quiet</option></select></label><p class="motion-hint">System reduced-motion preferences are respected.</p>';
+  document.getElementById('mode').value=mode;
+ }else if(screen==='collection'){
+  const earned=allAwards().filter(a=>a.tier).length;
+  main.innerHTML=header('Your achievements','The little things add up')+'<p class="sub">'+earned+' achievement families unlocked across your journey and habits.</p><div class="tabs">'+[['all','All'],['global','Your journey'],...habits.map(h=>[h.id,h.name])].map(([id,label])=>'<button data-scope="'+id+'" class="'+(scope===id?'active':'')+'" aria-pressed="'+(scope===id)+'">'+label+'</button>').join('')+'</div>'+ (scope==='all'||scope==='global'?'<h2>Your journey</h2>'+grid(awardsFor('global')):'')+habits.filter(h=>scope==='all'||scope===h.id).map(h=>'<div class="section-top"><h2>'+h.name+'</h2><button data-screen="'+h.id+'">Habit details →</button></div>'+grid(awardsFor(h.id))).join('')+'<p class="footer">Progress is calculated from recorded history. Special achievements appear when earned. This sample uses daily schedules and in-memory state.</p>';
+ }else{
+  const h=habits.find(h=>h.id===screen),s=streakStats(h.dates);
+  main.innerHTML=header(h.name,'Your habits / Details')+'<p class="sub">'+h.hint+'</p><div class="metric-line"><div class="metric"><b>'+h.dates.length+'</b><span>Check-ins</span></div><div class="metric"><b>'+s.current+'</b><span>Current streak</span></div><div class="metric"><b>'+s.best+'</b><span>Best streak</span></div></div>'+(h.acquired?'<p class="note">Acquired · history preserved</p>':habitRow(h))+'<div class="section-top"><h2>Achievements</h2><button data-screen="collection" data-collection-scope="'+h.id+'">View collection →</button></div>'+grid(awardsFor(h.id))+'<h2>Habit status</h2><button class="secondary" data-graduate="'+h.id+'">'+(h.acquired?'Resume tracking':'Mark as acquired')+'</button><p class="note">Your history stays available when you stop active tracking.</p>';
+ }
+}
+function openAward(key){const a=allAwards().find(a=>a.key===key);if(!a)return;const owner=a.owner==='global'?'Your journey':habits.find(h=>h.id===a.owner).name;detail.innerHTML='<button class="close" data-close aria-label="Close achievement">×</button>'+badge(a)+'<h2>'+a.name+'</h2><p>'+owner+' · '+tierLabel(a)+'</p><p style="margin-top:15px">'+a.description+'</p>'+(a.tiers.length>1?'<div class="tiers">'+a.tiers.map((t,i)=>'<div>'+badge(a,i+1)+'<strong>'+tierNames[i+1]+'</strong><br>'+t+' '+(a.family==='dedication'?'check-ins':a.family==='consistency'?'opportunities':'habits')+(i<a.tier?'<br>Earned':'')+'</div>').join('')+'</div>'+progress(a):'')+'<p class="note">Eligibility reflects corrected history.</p>';detail.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.screen){if(d.screen==='collection')scope=d.collectionScope||'all';setScreen(d.screen);clearToast()}
+ if(d.scope){scope=d.scope;render()}
+ if(d.toggle)toggle(d.toggle);
+ if(d.award)openAward(d.award);
+ if(d.graduate){const h=habits.find(h=>h.id===d.graduate);if(h.acquired){h.acquired=false;clearToast();render()}else{detail.innerHTML='<h2>Mark '+h.name+' as acquired?</h2><p>You can resume tracking anytime. Your recorded history stays available.</p><div style="display:flex;gap:10px;margin-top:22px;justify-content:center"><button class="secondary" data-close>Cancel</button><button class="primary" data-confirm="'+h.id+'">Mark acquired</button></div>';detail.showModal()}}
+ if(d.confirm){const before=allAwards();habits.find(h=>h.id===d.confirm).acquired=true;detail.close();celebrate(before);render()}
+ if('close' in d)detail.close();
+ if('dismiss' in d)clearToast();
+ if(b.id==='reset')reset();
+ if(b.id==='advance'){day++;clearToast();render()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='mode'){mode=e.target.value;render()}});
+reset();
+</script>
+</body>
+</html>
