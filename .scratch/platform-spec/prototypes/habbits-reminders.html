@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zarya · Habit reminders</title>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color:#26382d;background:#f4f3eb;--paper:#fffdf8;--green:#265f49;--muted:#65766c;--line:#e1e4d8;--soft:#e4ecdf}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:var(--green)}:focus-visible{outline:3px solid #6c9c7d;outline-offset:3px}header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;border-bottom:1px solid var(--line);background:var(--paper);gap:10px;flex-wrap:wrap}.brand{font:bold 27px Georgia,serif;letter-spacing:-.06em}.review,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.review{font-size:12px;color:var(--muted)}.shell{max-width:1250px;margin:auto;padding:35px 24px;display:grid;grid-template-columns:190px minmax(0,1fr) 310px;gap:24px}.sidebar{display:flex;flex-direction:column;gap:8px}.sidebar h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 0}.nav{padding:12px;text-align:left;border-radius:12px;background:var(--paper);border:1px solid var(--line)}.nav.active{background:var(--soft);border-color:#97b09a}.nav strong,.nav small{display:block}.nav small,p,small{color:var(--muted)}.primary,.secondary{padding:8px 12px;border-radius:9px;font-weight:650;font-size:13px}.primary{background:var(--green);color:white}.secondary{border:1px solid #b9c9b9;background:var(--paper)}h1{font:400 44px/1.08 Georgia,serif;letter-spacing:-.045em;margin:8px 0}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px}p{margin:0}.eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}.card{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--paper);margin:14px 0}.hero{background:var(--soft);border-color:#d4dfd1}.row{justify-content:space-between}.field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;margin:12px 0}.field :is(input,textarea,select){background:white;border:1px solid #c5d0c3;border-radius:9px;padding:9px;width:100%;min-width:0}.field textarea{min-height:75px;resize:vertical}.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}.switch input{appearance:none;flex:none;width:42px;height:24px;border-radius:30px;background:#c5ccc1;position:relative;cursor:pointer;margin:0}.switch input:checked{background:var(--green)}.switch input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white;transition:transform .15s}.switch input:checked::after{transform:translateX(18px)}.days{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.days label{flex:1;min-width:38px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:7px 3px;font-size:12px;cursor:pointer}.days label:has(input:checked){background:var(--soft);border-color:#86a38b}.days input{display:block;margin:auto;accent-color:var(--green)}.slot{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.slot .field{margin-bottom:0}.slot input[type=time]{border:1px solid #c5d0c3;border-radius:8px;padding:7px;background:white}.badge{display:inline-block;font-size:11px;padding:4px 8px;border-radius:7px;background:#e4ecdf;color:var(--green)}.badge.warn{background:#f4e4d5;color:#8c4d34}.device{border-bottom:1px solid var(--line);padding:10px 0}.device:last-child{border:0}.device select{border:1px solid var(--line);background:white;border-radius:7px;padding:5px;font-size:12px}.phone{border-radius:24px;padding:22px 13px;background:linear-gradient(150deg,#244837,#77917b 70%,#bbbe94);min-height:210px;color:white}.phone .clock{text-align:center;font:36px Georgia,serif;margin:4px 0 24px}.notification{border-radius:13px;padding:12px;color:#26382d;background:#fdfdf4ed;overflow-wrap:anywhere;white-space:pre-wrap}.notification .eyebrow{font-size:10px}.notification strong{display:block;margin:5px 0 2px}.queue{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:start}.queue:last-child{border:0}.queue time{min-width:43px;font-weight:650}.queue div{flex:1;min-width:0}.queue small{display:block}.note{font-size:12px;margin:9px 0}.footer{font-size:11px;color:var(--muted);margin:16px 0}.compact{display:grid;grid-template-columns:1fr 1fr;gap:10px}button:disabled{opacity:.45;cursor:default}@media(max-width:1000px){.shell{grid-template-columns:170px minmax(0,1fr)}.right{grid-column:2}}@media(max-width:670px){.shell{grid-template-columns:1fr;padding:18px 14px;gap:10px}.right{grid-column:auto}.sidebar{flex-direction:row;flex-wrap:wrap}.sidebar h2{width:100%;margin:0}.nav{flex:1;min-width:90px}.card{padding:14px}h1{font-size:36px}.compact{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">zarya.</div><div class="review"><a id="back" href="habbits-story-map.html?scenario=P10">Back to story map</a><span>Prototype · simulated delivery</span><button class="secondary" id="next">Next day</button><button class="secondary" id="reset">Reset</button></div></header>
+<div class="shell"><aside class="sidebar" id="sidebar"></aside><main id="main"></main><aside class="right" id="right"></aside></div>
+<script>
+const BASE='2026-09-11',WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DAY=86400000;
+const asDate=d=>new Date(d+'T00:00:00Z'),add=(d,n)=>new Date(asDate(d).getTime()+n*DAY).toISOString().slice(0,10),wd=d=>(asDate(d).getUTCDay()+6)%7,week=d=>add(d,-((wd(d)-weekStart+7)%7)),fmt=d=>asDate(d).toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}),delta=(a,b)=>Math.round((asDate(a)-asDate(b))/DAY);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scenario=new URLSearchParams(location.search).get('scenario')==='P11'?'P11':'P10';
+const seed=()=>[
+ {id:'read',name:'Read',desc:'Two pages after coffee. Make time for one new idea.',rule:{mode:'weekly',days:[0,2,4]},custom:{mode:'weekly',days:[0,2,4,6],interval:1,day:11,month:9},follow:true,enabled:true,slots:[{time:'09:00',text:''}],text:'Two pages after coffee.',private:false,logs:new Set(['2026-09-07','2026-09-09']),skips:new Set(),pause:null,acquired:false},
+ {id:'move',name:'Workout',desc:'Move to feel stronger, three days each week.',rule:{mode:'quota',target:3},custom:{mode:'weekly',days:[0,2,4,6],interval:1,day:11,month:9},follow:false,enabled:true,slots:[{time:'18:00',text:''}],text:'A little movement counts.',private:false,logs:new Set(['2026-09-07','2026-09-09']),skips:new Set(),pause:null,acquired:false},
+ {id:'plants',name:'Water plants',desc:'Check the soil before watering.',rule:{mode:'monthly',day:31},custom:{mode:'weekly',days:[5],interval:1,day:11,month:9},follow:true,enabled:true,slots:[{time:'10:00',text:''}],text:'',private:false,logs:new Set(),skips:new Set(),pause:null,acquired:false}
+];
+let habits,today,selected,devices,previewSlot,locale,weekStart,accountZone;
+const current=()=>habits.find(h=>h.id===selected);
+const ruleLabel=r=>r.mode==='quota'?r.target+' days per week':r.mode==='daily'?'Every day':r.mode==='monthly'?'Monthly · '+(r.day===-1?'last day':r.day):r.mode==='yearly'?'Yearly · '+r.month+'/'+r.day:r.days.map(i=>WD[i]).join(', ');
+function matches(r,d,anchor=BASE){
+ const dt=asDate(d),a=asDate(anchor),interval=r.interval||1,n=delta(d,anchor),months=(dt.getUTCFullYear()-a.getUTCFullYear())*12+dt.getUTCMonth()-a.getUTCMonth();
+ if(r.mode==='daily')return n%interval===0;
+ if(r.mode==='weekly')return r.days.includes(wd(d))&&Math.floor(delta(week(d),week(anchor))/7)%interval===0;
+ if(r.mode==='monthly')return months%interval===0&&(r.day===-1?add(d,1).slice(-2)==='01':dt.getUTCDate()===r.day);
+ if(r.mode==='yearly')return (dt.getUTCFullYear()-a.getUTCFullYear())%interval===0&&dt.getUTCMonth()+1===r.month&&dt.getUTCDate()===r.day;
+ return false;
+}
+function paused(h,d){return h.pause&&d>=h.pause.start&&(!h.pause.end||d<=h.pause.end)}
+function quota(h,d){const start=week(d),dates=Array.from({length:7},(_,i)=>add(start,i)),eligible=dates.filter(x=>!paused(h,x)&&!h.skips.has(x));return {target:eligible.length?Math.max(1,Math.round(h.rule.target*eligible.length/7)):0,done:eligible.filter(x=>h.logs.has(x)).length}}
+function reason(h,d){
+ if(!h.enabled)return 'Reminders off';
+ if(h.acquired)return 'Acquired';
+ if(paused(h,d))return 'Tracking paused';
+ if(h.skips.has(d))return 'Skipped';
+ if(h.logs.has(d))return 'Completed';
+ if(h.rule.mode==='quota'){const q=quota(h,d);if(!q.target||q.done>=q.target)return 'Weekly goal met'}
+ const rule=h.follow&&h.rule.mode!=='quota'?h.rule:h.custom;
+ return matches(rule,d)?'': 'No reminder scheduled';
+}
+function queue(h,days=28){
+ const result=[];
+ for(let i=0;i<days;i++){const d=add(today,i);if(reason(h,d))continue;
+ for(const [index,s] of h.slots.entries())if(i||s.time>'08:00')result.push({d,time:s.time,index,cue:h.rule.mode!=='quota'&&!matches(h.rule,d)});}
+ return result.sort((a,b)=>(a.d+a.time).localeCompare(b.d+b.time));
+}
+function message(h,index){
+ if(h.private)return locale==='ru'?{title:'Zarya',body:'У вас напоминание.'}:{title:'Zarya',body:'You have a reminder.'};
+ return {title:h.name,body:h.slots[index]?.text.trim()||h.text.trim()||(locale==='ru'?'Пора отметиться.':'Time to check in.')};
+}
+function status(d){if(!d.enabled)return 'Delivery off';if(d.type==='Web')return d.open?'In-app only':'App closed';return d.permission==='granted'?'Local notifications':d.permission==='denied'?'Permission denied':'Permission needed'}
+const toggle=(label,key,on,extra='')=>'<label class="switch"><span>'+label+'</span><input type="checkbox" data-field="'+key+'" '+(on?'checked':'')+' '+extra+'></label>';
+const option=(v,label,selected)=>'<option value="'+v+'" '+(String(v)===String(selected)?'selected':'')+'>'+label+'</option>';
+function picker(days,key){return '<div class="days">'+WD.map((n,i)=>'<label><input type="checkbox" data-'+key+'="'+i+'" '+(days.includes(i)?'checked':'')+'>'+n+'</label>').join('')+'</div>'}
+function recurrence(r){return '<label class="field">Repeat<select data-field="custom-mode">'+[['daily','Daily'],['weekly','Selected weekdays'],['monthly','Monthly by date'],['yearly','Yearly by date']].map(([v,n])=>option(v,n,r.mode)).join('')+'</select></label><label class="field">Every '+({daily:'N days',weekly:'N weeks',monthly:'N months',yearly:'N years'}[r.mode])+'<input type="number" min="1" max="52" data-field="interval" value="'+r.interval+'"></label>'+(r.mode==='weekly'?picker(r.days,'custom-day'):'')+(['monthly','yearly'].includes(r.mode)?'<div class="compact">'+(r.mode==='yearly'?'<label class="field">Month<select data-field="month">'+Array.from({length:12},(_,i)=>option(i+1,i+1,r.month)).join('')+'</select></label>':'')+'<label class="field">Day<select data-field="month-day">'+Array.from({length:31},(_,i)=>option(i+1,i+1,r.day)).join('')+(r.mode==='monthly'?option(-1,'Last day',r.day):'')+'</select></label></div>':'')}
+function renderPreview(){
+ const h=current(),q=queue(h),m=message(h,previewSlot),slot=h.slots[previewSlot]||h.slots[0],active=devices.filter(d=>d.enabled&&(d.type==='Web'?d.open:d.permission==='granted'));
+ document.getElementById('right').innerHTML='<section class="card"><div class="row"><h2>Notification preview</h2><span class="badge">'+(h.private?'Private':'Standard')+'</span></div><label class="field">Time slot<select data-field="preview-slot">'+h.slots.map((s,i)=>option(i,s.time,i===previewSlot?i:-1)).join('')+'</select></label><div class="phone"><div class="clock">'+esc(slot.time)+'</div><div class="notification"><div class="eyebrow">Zarya · now</div><strong>'+esc(m.title)+'</strong>'+esc(m.body)+'</div></div><p class="note">Illustrative lock-screen preview. OS display and privacy settings may vary.</p></section><section class="card"><div class="row"><h2>Upcoming reminders</h2><span class="badge">'+q.length+' in 28 days</span></div><p class="note">Account date · device-local time. '+active.length+' eligible device(s).</p>'+(q.length?q.slice(0,10).map(x=>'<div class="queue"><time>'+x.time+'</time><div><strong>'+fmt(x.d)+'</strong><small>'+(x.cue?'Extra cue · rest day':'Scheduled reminder')+'</small><small>'+esc(message(h,x.index).body)+'</small></div></div>').join(''):'<p>No pending reminder intent.</p>')+'<p class="note">Preview of intended occurrences. Actual native queue capacity and delivery are unverified.</p></section>';
+}
+function render(){
+ const h=current(),todayReason=reason(h,today),q=h.rule.mode==='quota'?quota(h,today):null;
+ document.getElementById('sidebar').innerHTML='<h2>Your habits</h2>'+habits.map(x=>'<button class="nav '+(x.id===selected?'active':'')+'" data-habit="'+x.id+'"><strong>'+esc(x.name)+'</strong><small>'+esc(ruleLabel(x.rule))+'</small></button>').join('')+'<h2>Preferences</h2><a class="nav" href="habbits-scheduling.html?scenario=P02">Habit schedules</a><a class="nav" href="#devices">Device delivery</a>';
+ document.getElementById('main').innerHTML='<div class="eyebrow">'+fmt(today)+' · 08:00 reviewer clock</div><h1>'+esc(h.name)+'</h1><p>'+esc(ruleLabel(h.rule))+' · Reminder settings</p><section class="card hero"><div class="row"><div><h2>'+ (h.acquired?'Habit acquired':paused(h,today)?'Tracking paused':h.logs.has(today)?'Completed today':q?q.done+' / '+q.target+' days this week':h.skips.has(today)?'Skipped today':matches(h.rule,today)?'Due today':'Rest day')+'</h2><p>'+esc(todayReason||'Reminder planned today')+'</p></div><button class="primary" data-action="complete" '+(h.acquired?'disabled':'')+'>'+(h.logs.has(today)?'Undo completion':'Complete today')+'</button></div><div class="actions" style="margin-top:12px"><button class="secondary" data-action="skip" '+(h.acquired||h.logs.has(today)||h.rule.mode==='quota'||!matches(h.rule,today)?'disabled':'')+'>'+(h.skips.has(today)?'Undo skip':'Skip today')+'</button><button class="secondary" data-action="pause" '+(h.acquired?'disabled':'')+'>'+(paused(h,today)?'Resume tracking':'Pause tracking')+'</button><button class="secondary" data-action="acquire">'+(h.acquired?'Reactivate habit':'Mark acquired')+'</button></div></section><section class="card"><h2>Schedule</h2>'+toggle('Reminders enabled','enabled',h.enabled)+'<label class="field">Reminder pattern<select data-field="follow">'+(h.rule.mode!=='quota'?option('follow','Follow habit schedule',h.follow?'follow':'custom'):'')+option('custom',h.rule.mode==='quota'?'Selected reminder days':'Custom schedule',h.follow?'follow':'custom')+'</select></label>'+(h.follow&&h.rule.mode!=='quota'?'<p class="note">Reminders on '+esc(ruleLabel(h.rule))+'.</p>':h.rule.mode==='quota'?picker(h.custom.days,'custom-day')+'<p class="note">Prompts stop when the weekly target is met.</p>':recurrence(h.custom)+'<p class="note">Off-schedule prompts are cues. They do not add obligations.</p>')+'<h3>Reminder times</h3>'+h.slots.map((s,i)=>'<div class="slot"><div class="row"><input aria-label="Reminder time '+(i+1)+'" type="time" data-time="'+i+'" value="'+esc(s.time)+'" required><button class="secondary" data-remove="'+i+'" '+(h.slots.length===1?'disabled':'')+'>Remove</button></div><label class="field">Message override (optional)<textarea data-override="'+i+'" placeholder="Use habit message">'+esc(s.text)+'</textarea></label></div>').join('')+'<button class="secondary" data-action="add-slot">+ Add reminder time</button></section><section class="card" id="content"><h2>Notification content</h2><label class="field">Habit description<textarea data-field="description">'+esc(h.desc)+'</textarea></label><label class="field">Default message<textarea data-field="text" placeholder="'+(locale==='ru'?'Пора отметиться.':'Time to check in.')+'">'+esc(h.text)+'</textarea></label><div class="actions"><button class="secondary" data-action="copy">Copy description</button><button class="secondary" data-action="clear">Use default message</button></div>'+toggle('Private notifications','private',h.private)+'<p class="note">Private mode hides the habit name and both custom message levels. Messages are retained when delivery is disabled.</p><label class="field">Preview language<select data-field="locale">'+option('en','English',locale)+option('ru','Russian',locale)+'</select></label></section><section class="card" id="devices"><h2>Device delivery</h2><p class="note">Reminder settings are shared. Each device controls its delivery and permission.</p>'+devices.map((d,i)=>'<div class="device">'+toggle('<strong>'+d.name+'</strong> · '+d.type,'device:'+i,d.enabled)+'<div class="row"><span class="badge '+(status(d)==='Local notifications'||status(d)==='In-app only'?'':'warn')+'">'+status(d)+'</span>'+(d.type==='Web'?'<label>App <select data-open="'+i+'">'+option('true','Running',d.open)+option('false','Closed',d.open)+'</select></label>':'<label>OS permission <select data-permission="'+i+'">'+option('granted','Allowed',d.permission)+option('denied','Denied',d.permission)+option('unknown','Not requested',d.permission)+'</select></label>')+'</div><label class="field">Device time zone<select data-zone="'+i+'">'+zones(d.zone)+'</select></label></div>').join('')+'<label class="field">Account calendar time zone<select data-field="account-zone">'+zones(accountZone)+'</select></label><label class="field">Week starts<select data-field="week-start">'+option(0,'Monday',weekStart)+option(6,'Sunday',weekStart)+'</select></label></section><p class="footer">Synthetic date and queue simulation. Device time zones label local wall times; actual DST conversion, pending capacity, OS delivery, sync and offline reconciliation require engineering validation. Schedule revisions are explored in the linked scheduling prototype.</p>';
+ renderPreview();
+}
+function zones(selected){return ['Europe/Moscow','Europe/London','America/New_York','Asia/Tokyo'].map(z=>option(z,z,selected)).join('')}
+function reset(){
+ habits=seed();today=BASE;selected='read';previewSlot=0;locale='en';weekStart=0;accountZone='Europe/Moscow';
+ devices=[{name:'My iPhone',type:'iOS',enabled:true,permission:'granted',zone:'Europe/Moscow'},{name:'Android tablet',type:'Android',enabled:false,permission:'denied',zone:'Europe/Moscow'},{name:'Laptop',type:'Web',enabled:true,open:true,zone:'Europe/Moscow'}];
+ render();
+}
+document.addEventListener('input',e=>{
+ const t=e.target,h=current();if(t.dataset.field==='text')h.text=t.value;else if(t.dataset.field==='description')h.desc=t.value;else if(t.dataset.override!==undefined)h.slots[+t.dataset.override].text=t.value;else return;renderPreview();
+});
+document.addEventListener('change',e=>{
+ const t=e.target,h=current(),f=t.dataset.field;
+ if(t.dataset.time!==undefined){const i=+t.dataset.time;if(t.value)h.slots[i].time=t.value}
+ else if(t.dataset.customDay!==undefined){const i=+t.dataset.customDay;h.custom.days=t.checked?[...h.custom.days,i]:h.custom.days.filter(x=>x!==i)}
+ else if(t.dataset.permission!==undefined)devices[+t.dataset.permission].permission=t.value;
+ else if(t.dataset.open!==undefined)devices[+t.dataset.open].open=t.value==='true';
+ else if(t.dataset.zone!==undefined)devices[+t.dataset.zone].zone=t.value;
+ else if(f==='enabled'||f==='private')h[f]=t.checked;
+ else if(f==='follow')h.follow=t.value==='follow';
+ else if(f==='custom-mode')h.custom.mode=t.value;
+ else if(f==='interval')h.custom.interval=Math.min(52,Math.max(1,+t.value||1));
+ else if(f==='month')h.custom.month=+t.value;
+ else if(f==='month-day')h.custom.day=+t.value;
+ else if(f==='locale')locale=t.value;
+ else if(f==='preview-slot'){previewSlot=+t.value;renderPreview();return}
+ else if(f==='account-zone')accountZone=t.value;
+ else if(f==='week-start')weekStart=+t.value;
+ else if(f?.startsWith('device:'))devices[+f.split(':')[1]].enabled=t.checked;
+ else return;
+ render();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const h=current(),a=b.dataset.action;
+ if(b.id==='reset'){reset();return}if(b.id==='next'){today=add(today,1);render();return}
+ if(b.dataset.habit){selected=b.dataset.habit;previewSlot=0}
+ else if(b.dataset.remove!==undefined){if(h.slots.length>1){h.slots.splice(+b.dataset.remove,1);previewSlot=0}}
+ else if(a==='complete'){if(h.logs.has(today))h.logs.delete(today);else{h.logs.add(today);h.skips.delete(today)}}
+ else if(a==='skip'){if(h.skips.has(today))h.skips.delete(today);else h.skips.add(today)}
+ else if(a==='pause'){if(paused(h,today))h.pause.end=add(today,-1);else h.pause={start:today,end:null}}
+ else if(a==='acquire')h.acquired=!h.acquired;
+ else if(a==='add-slot'){h.slots.push({time:'19:00',text:''});previewSlot=h.slots.length-1}
+ else if(a==='copy')h.text=h.desc;
+ else if(a==='clear')h.text='';
+ else return;
+ render();
+});
+document.getElementById('back').href='habbits-story-map.html?scenario='+scenario;
+reset();
+if(scenario==='P11')document.getElementById('content').scrollIntoView({block:'start'});
+</script>
+</body>
+</html>
